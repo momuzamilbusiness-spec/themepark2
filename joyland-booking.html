@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyland | Book Your Visit</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="joyland-styles.css">
+<style>
+section { position:relative; z-index:1; padding:90px 0; }
+
+/* HERO */
+.page-hero-bg { background:linear-gradient(135deg,#040a14 0%,#0a1428 50%,#0f0a04 100%); }
+.page-hero-content h1 .g { background:linear-gradient(135deg,#4ADE80,#22d3ee); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.pf1 { top:20%; right:10%; font-size:3rem; color:#4ADE80; animation-delay:0s; }
+.pf2 { top:40%; right:5%; font-size:2.2rem; color:var(--secondary); animation-delay:1s; }
+.pf3 { bottom:22%; right:15%; font-size:2rem; color:var(--primary); animation-delay:.5s; }
+
+/* MAIN GRID */
+#booking { background:var(--dark2); }
+.bk-grid { display:grid; grid-template-columns:1fr 1.45fr; gap:56px; align-items:start; }
+
+/* INFO SIDE */
+.bk-info h2 { font-family:'Righteous',cursive; font-size:clamp(2rem,3.5vw,2.8rem); line-height:1.1; margin-bottom:12px; }
+.bk-info h2 span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.bk-info > p { color:var(--muted); line-height:1.75; margin-bottom:28px; }
+.bk-feats { display:flex; flex-direction:column; gap:16px; margin-bottom:30px; }
+.bk-feat { display:flex; align-items:flex-start; gap:14px; }
+.bf-icon { width:44px; height:44px; border-radius:13px; background:rgba(255,107,53,.1); border:1px solid rgba(255,107,53,.2); display:flex; align-items:center; justify-content:center; font-size:1.05rem; flex-shrink:0; color:var(--primary); }
+.bf-title { font-weight:600; font-size:.9rem; margin-bottom:3px; }
+.bf-desc  { color:var(--muted); font-size:.79rem; line-height:1.5; }
+.hours-box { background:var(--dark3); border:1px solid var(--glassB); border-radius:16px; padding:20px; }
+.hours-title { font-weight:700; font-size:.87rem; margin-bottom:12px; }
+.h-row { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); padding:7px 0; border-bottom:1px solid var(--glassB); }
+.h-row:last-child { border:none; }
+.h-row span:last-child { color:#fff; }
+.h-row.sp span:last-child { color:var(--secondary); }
+
+/* FORM CARD */
+.form-card { background:var(--dark3); border:1px solid var(--glassB); border-radius:26px; padding:42px; position:relative; overflow:hidden; }
+.form-card::before { content:''; position:absolute; top:-40%; right:-40%; width:70%; height:70%; background:radial-gradient(circle,rgba(255,107,53,.07),transparent 60%); pointer-events:none; }
+
+/* STEPS */
+.steps { display:flex; align-items:center; margin-bottom:34px; }
+.step { display:flex; flex-direction:column; align-items:center; gap:5px; flex:1; position:relative; }
+.step:not(:last-child)::after { content:''; position:absolute; top:14px; left:60%; width:78%; height:2px; background:var(--glassB); transition:background .4s; z-index:0; }
+.step.done:not(:last-child)::after, .step.active:not(:last-child)::after { background:var(--primary); }
+.s-num { width:28px; height:28px; border-radius:50%; border:2px solid var(--glassB); display:flex; align-items:center; justify-content:center; font-size:.78rem; font-weight:600; color:var(--muted); background:var(--dark4); transition:var(--ease); position:relative; z-index:1; }
+.step.active .s-num, .step.done .s-num { border-color:var(--primary); background:var(--primary); color:#fff; }
+.s-lbl { font-size:.67rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:var(--muted); }
+.step.active .s-lbl { color:var(--primary); }
+
+/* PANELS */
+.panel { display:none; }
+.panel.active { display:block; }
+
+/* TICKET OPTIONS */
+.t-opts { display:grid; grid-template-columns:1fr 1fr; gap:11px; margin-bottom:18px; }
+.t-opt { border:1px solid var(--glassB); border-radius:14px; padding:14px; cursor:pointer; transition:var(--ease); background:var(--dark4); text-align:center; }
+.t-opt:hover { border-color:rgba(255,107,53,.4); }
+.t-opt.sel { border-color:var(--primary); background:rgba(255,107,53,.1); }
+.t-opt .oi { font-size:1.65rem; margin-bottom:5px; }
+.t-opt .on { font-size:.79rem; font-weight:600; }
+.t-opt .op { font-size:.71rem; color:var(--primary); font-weight:700; }
+
+/* QTY */
+.qty-wrap { display:flex; align-items:center; gap:13px; background:var(--dark4); border:1px solid var(--glassB); border-radius:12px; padding:10px 16px; }
+.qty-btn { width:30px; height:30px; border-radius:8px; border:1px solid var(--glassB); background:var(--dark3); color:#fff; font-size:1.05rem; cursor:pointer; transition:var(--ease); display:flex; align-items:center; justify-content:center; }
+.qty-btn:hover { border-color:var(--primary); background:rgba(255,107,53,.12); }
+.qty-v { font-family:'Righteous',cursive; font-size:1.2rem; min-width:26px; text-align:center; }
+.qty-lbl { color:var(--muted); font-size:.79rem; flex:1; }
+
+/* SUMMARY */
+.sum-box { background:var(--dark4); border-radius:14px; padding:18px; margin-bottom:18px; }
+.s-row { display:flex; justify-content:space-between; font-size:.83rem; padding:7px 0; border-bottom:1px solid var(--glassB); color:var(--muted); }
+.s-row:last-child { border:none; color:#fff; font-weight:700; font-size:.97rem; }
+.s-row span:last-child { color:var(--primary); }
+
+/* NAV BUTTONS */
+.f-nav { display:flex; gap:11px; margin-top:22px; }
+.btn-back { padding:13px 24px; border-radius:12px; border:1px solid var(--glassB); background:transparent; color:#fff; font-family:'Poppins',sans-serif; font-size:.87rem; cursor:pointer; transition:var(--ease); }
+.btn-back:hover { background:var(--glassH); }
+.btn-next { flex:1; padding:13px; border-radius:12px; border:none; background:var(--grad); color:#fff; font-family:'Poppins',sans-serif; font-size:.9rem; font-weight:700; cursor:pointer; transition:var(--ease); box-shadow:0 6px 18px var(--pri-glow); }
+.btn-next:hover { transform:translateY(-2px); box-shadow:0 10px 26px rgba(255,107,53,.5); }
+
+@media (max-width:900px) { .bk-grid { grid-template-columns:1fr; gap:32px; } }
+@media (max-width:600px) {
+  .form-card { padding:20px 16px; }
+  section { padding:60px 0; }
+  .t-opts { grid-template-columns:1fr 1fr; }
+  .steps { gap:0; }
+  .s-lbl { font-size:.58rem; letter-spacing:.5px; }
+  .f-nav { flex-direction:column; }
+  .btn-back { order:2; }
+  .btn-next { order:1; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<canvas id="bgCanvas"></canvas>
+
+<nav id="navbar">
+  <div class="nav-in">
+    <a href="joyland.html" class="logo">JOYLAND<small>AMUSEMENT PARK</small></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="joyland.html">Home</a></li>
+      <li><a href="joyland-rides.html">Rides</a></li>
+      <li><a href="joyland-tickets.html">Tickets</a></li>
+      <li><a href="joyland-booking.html" class="active">Booking</a></li>
+      <li><a href="joyland-schools.html">Schools</a></li>
+      <li><a href="joyland-contact.html">Contact</a></li>
+      <li><a href="joyland-booking.html" class="nav-cta">Book Now</a></li>
+    </ul>
+    <div class="ham" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-over"></div>
+  <div class="page-hero-float pf1">&#128197;</div>
+  <div class="page-hero-float pf2">&#9989;</div>
+  <div class="page-hero-float pf3">&#128241;</div>
+  <div class="page-hero-content">
+    <div class="section-tag"><i class="fas fa-calendar-check"></i> Book Your Visit</div>
+    <h1>Reserve Your <span class="g">Magic Day</span></h1>
+    <p>Complete your booking in 3 simple steps. Get instant QR-coded e-tickets delivered straight to your phone. Free cancellation up to 48 hours before your visit.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a href="joyland-tickets.html" class="btn-s"><i class="fas fa-tags"></i> View All Prices</a>
+    </div>
+  </div>
+</div>
+
+<div class="glow-div"></div>
+
+<!-- BOOKING SECTION -->
+<section id="booking">
+  <div class="wrap">
+    <div class="bk-grid">
+
+      <!-- LEFT INFO -->
+      <div class="rev-l">
+        <div class="section-tag"><i class="fas fa-shield-alt"></i> Why Book Online?</div>
+        <div class="bk-info">
+          <h2>Secure, Fast &amp; <span>Hassle-Free</span></h2>
+          <p>Skip the queue at the gate. Book in minutes and walk straight in with your digital QR ticket.</p>
+        </div>
+        <div class="bk-feats">
+          <div class="bk-feat"><div class="bf-icon"><i class="fas fa-lock"></i></div><div><div class="bf-title">Secure Payment</div><div class="bf-desc">256-bit SSL encrypted. All major payment methods accepted.</div></div></div>
+          <div class="bk-feat"><div class="bf-icon"><i class="fas fa-sync-alt"></i></div><div><div class="bf-title">Free Cancellation</div><div class="bf-desc">Cancel or reschedule up to 48 hours before your visit at no charge.</div></div></div>
+          <div class="bk-feat"><div class="bf-icon"><i class="fas fa-qrcode"></i></div><div><div class="bf-title">Instant QR Tickets</div><div class="bf-desc">Receive scannable e-tickets on your phone within seconds.</div></div></div>
+          <div class="bk-feat"><div class="bf-icon"><i class="fas fa-headset"></i></div><div><div class="bf-title">24/7 Support</div><div class="bf-desc">Our team is available anytime to assist with your booking.</div></div></div>
+        </div>
+        <div class="hours-box">
+          <div class="hours-title">&#128336; Park Hours</div>
+          <div class="h-row"><span>Weekdays</span><span>9:00 AM – 10:00 PM</span></div>
+          <div class="h-row"><span>Weekends</span><span>8:00 AM – 11:00 PM</span></div>
+          <div class="h-row sp"><span>Public Holidays</span><span>8:00 AM – 12:00 AM</span></div>
+        </div>
+      </div>
+
+      <!-- RIGHT FORM -->
+      <div class="rev-r">
+        <div class="form-card">
+          <!-- Steps -->
+          <div class="steps">
+            <div class="step active" id="step-1"><div class="s-num">1</div><div class="s-lbl">Details</div></div>
+            <div class="step"        id="step-2"><div class="s-num">2</div><div class="s-lbl">Tickets</div></div>
+            <div class="step"        id="step-3"><div class="s-num">3</div><div class="s-lbl">Confirm</div></div>
+          </div>
+
+          <!-- Panel 1: Personal Details -->
+          <div class="panel active" id="panel-1">
+            <div class="f-row">
+              <div class="f-group"><label>First Name</label><input type="text" class="f-control" id="fname" placeholder="Ahmad"></div>
+              <div class="f-group"><label>Last Name</label><input type="text" class="f-control" id="lname" placeholder="Khan"></div>
+            </div>
+            <div class="f-group"><label>Email Address</label><input type="email" class="f-control" id="email" placeholder="you@example.com"></div>
+            <div class="f-group"><label>Phone Number</label><input type="tel" class="f-control" id="phone" placeholder="+92 300 0000000"></div>
+            <div class="f-group"><label>Visit Date</label><input type="date" class="f-control" id="visit-date"></div>
+            <div class="f-nav">
+              <button class="btn-next" onclick="goStep(2)">Continue to Tickets <i class="fas fa-arrow-right" style="margin-left:8px"></i></button>
+            </div>
+          </div>
+
+          <!-- Panel 2: Ticket Selection -->
+          <div class="panel" id="panel-2">
+            <div class="f-group">
+              <label style="display:block;margin-bottom:11px">Select Ticket Type</label>
+              <div class="t-opts">
+                <div class="t-opt sel" onclick="selOpt(this,'Child Pass',800)"><div class="oi">&#128103;</div><div class="on">Child</div><div class="op">PKR 800</div></div>
+                <div class="t-opt"     onclick="selOpt(this,'Adult Pass',1500)"><div class="oi">&#128104;</div><div class="on">Adult</div><div class="op">PKR 1,500</div></div>
+                <div class="t-opt"     onclick="selOpt(this,'Family Pack',4500)"><div class="oi">&#128106;</div><div class="on">Family</div><div class="op">PKR 4,500</div></div>
+                <div class="t-opt"     onclick="selOpt(this,'VIP All-Access',3000)"><div class="oi">&#128081;</div><div class="on">VIP</div><div class="op">PKR 3,000</div></div>
+              </div>
+            </div>
+            <div class="f-group">
+              <label>Number of Tickets</label>
+              <div class="qty-wrap">
+                <span class="qty-lbl">Quantity</span>
+                <button class="qty-btn" onclick="changeQ(-1)">&#8722;</button>
+                <span class="qty-v" id="qtyV">1</span>
+                <button class="qty-btn" onclick="changeQ(1)">&#43;</button>
+              </div>
+            </div>
+            <div class="f-group"><label>Special Requests</label><textarea class="f-control" rows="3" placeholder="Wheelchair access, birthday celebration, dietary needs..."></textarea></div>
+            <div class="f-nav">
+              <button class="btn-back" onclick="goStep(1)"><i class="fas fa-arrow-left" style="margin-right:7px"></i> Back</button>
+              <button class="btn-next" onclick="goStep(3)">Review Order <i class="fas fa-arrow-right" style="margin-left:7px"></i></button>
+            </div>
+          </div>
+
+          <!-- Panel 3: Confirmation -->
+          <div class="panel" id="panel-3">
+            <h3 style="font-family:Righteous,cursive;font-size:1.3rem;margin-bottom:4px">Order Summary</h3>
+            <p style="color:var(--muted);font-size:.79rem;margin-bottom:18px">Please review before confirming your booking.</p>
+            <div class="sum-box" id="sumBox">
+              <div class="s-row"><span>Visit Date</span><span id="sDate">-</span></div>
+              <div class="s-row"><span>Ticket Type</span><span id="sType">Child Pass</span></div>
+              <div class="s-row"><span>Quantity</span><span id="sQty">1</span></div>
+              <div class="s-row"><span>Unit Price</span><span id="sUnit">PKR 800</span></div>
+              <div class="s-row"><span>Total</span><span id="sTotal">PKR 800</span></div>
+            </div>
+            <div class="f-group">
+              <label>Payment Method</label>
+              <select class="f-control">
+                <option>JazzCash</option>
+                <option>EasyPaisa</option>
+                <option>Bank Card (Visa / Mastercard)</option>
+                <option>Pay at Park Counter</option>
+              </select>
+            </div>
+            <div class="f-nav">
+              <button class="btn-back" onclick="goStep(2)"><i class="fas fa-arrow-left" style="margin-right:7px"></i> Back</button>
+              <button class="btn-next" onclick="confirmBooking()" style="background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 6px 18px rgba(34,197,94,.4)">
+                <i class="fas fa-check" style="margin-right:8px"></i> Confirm Booking
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div class="foot-brand"><div class="foot-logo">JOYLAND</div><p>Pakistan's premier amusement park delivering world-class thrills since 1999.</p><div class="socials"><a href="#" class="soc"><i class="fab fa-facebook-f"></i></a><a href="#" class="soc"><i class="fab fa-instagram"></i></a><a href="#" class="soc"><i class="fab fa-youtube"></i></a><a href="#" class="soc"><i class="fab fa-tiktok"></i></a></div></div>
+      <div><div class="foot-col-title">Quick Links</div><ul class="foot-links"><li><a href="joyland.html">Home</a></li><li><a href="joyland-rides.html">Rides</a></li><li><a href="joyland-tickets.html">Tickets</a></li><li><a href="joyland-schools.html">Schools</a></li></ul></div>
+      <div><div class="foot-col-title">Payment</div><ul class="foot-links"><li><a href="#">JazzCash</a></li><li><a href="#">EasyPaisa</a></li><li><a href="#">Bank Cards</a></li><li><a href="#">Pay at Park</a></li></ul></div>
+      <div><div class="foot-col-title">Help</div><ul class="foot-links"><li><a href="joyland-contact.html">Contact Us</a></li><li><a href="#">Refund Policy</a></li><li><a href="#">Terms of Use</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>&copy; 2026 Joyland Amusement Park. All rights reserved.</span><span>Made with &#10084;&#65039; in Lahore</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+<script src="joyland-main.js"></script>
+<script>
+let curStep=1, tName='Child Pass', tPrice=800, qty=1;
+
+function goStep(n){
+  if(curStep===1&&n===2){
+    const fname=document.getElementById('fname').value.trim();
+    const email=document.getElementById('email').value.trim();
+    const date=document.getElementById('visit-date').value;
+    if(!fname||!email||!date){ showToast('Please fill in all required fields first.','err'); return; }
+  }
+  document.getElementById('panel-'+curStep).classList.remove('active');
+  const prev=document.getElementById('step-'+curStep);
+  prev.classList.remove('active');
+  if(n>curStep) prev.classList.add('done');
+  curStep=n;
+  document.getElementById('panel-'+curStep).classList.add('active');
+  const cur=document.getElementById('step-'+curStep);
+  cur.classList.add('active'); cur.classList.remove('done');
+  if(curStep===3) updateSum();
+  document.getElementById('booking').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function updateSum(){
+  const raw=document.getElementById('visit-date').value;
+  document.getElementById('sDate').textContent = raw ? new Date(raw+'T00:00:00').toLocaleDateString('en-PK',{weekday:'short',year:'numeric',month:'long',day:'numeric'}) : '-';
+  document.getElementById('sType').textContent  = tName;
+  document.getElementById('sQty').textContent   = qty;
+  document.getElementById('sUnit').textContent  = 'PKR '+tPrice.toLocaleString();
+  document.getElementById('sTotal').textContent = 'PKR '+(tPrice*qty).toLocaleString();
+}
+
+function selOpt(el,name,price){
+  document.querySelectorAll('.t-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel'); tName=name; tPrice=price;
+}
+
+function changeQ(d){ qty=Math.max(1,Math.min(20,qty+d)); document.getElementById('qtyV').textContent=qty; }
+
+function confirmBooking(){
+  showToast('&#127881; Booking confirmed! Check your email for your QR e-ticket.');
+  setTimeout(()=>{
+    curStep=1;
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('panel-1').classList.add('active');
+    document.querySelectorAll('.step').forEach(s=>{s.classList.remove('active','done');});
+    document.getElementById('step-1').classList.add('active');
+    ['fname','lname','email','phone','visit-date'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+    qty=1; document.getElementById('qtyV').textContent=1;
+  },2200);
+}
+
+// Set min date
+const dEl=document.getElementById('visit-date');
+if(dEl) dEl.min=new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyland | Rides &amp; Attractions</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="joyland-styles.css">
+<style>
+section { position:relative; z-index:1; padding:90px 0; }
+
+/* HERO */
+.page-hero-bg { background:linear-gradient(135deg,#0a0a1e 0%,#16002e 50%,#1a0a0a 100%); }
+.page-hero-content h1 .g { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.pf1 { top:18%; right:12%; font-size:3.5rem; color:var(--primary);   animation-delay:0s; }
+.pf2 { top:35%; right:6%;  font-size:2.5rem; color:var(--secondary); animation-delay:1.2s; }
+.pf3 { bottom:20%; right:18%; font-size:2rem; color:#B77EF5; animation-delay:.6s; }
+.pf4 { top:22%; left:4%;   font-size:2rem; color:var(--accent);  animation-delay:.3s; }
+
+/* FILTER */
+.filter-bar { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:50px; }
+.fbtn { padding:10px 22px; border-radius:50px; border:1px solid var(--glassB); background:var(--glass); color:var(--muted); font-family:'Poppins',sans-serif; font-size:.84rem; font-weight:600; cursor:pointer; transition:var(--ease); display:inline-flex; align-items:center; gap:7px; }
+.fbtn:hover { border-color:rgba(255,107,53,.4); color:#fff; }
+.fbtn.act { background:var(--grad); border-color:transparent; color:#fff; box-shadow:0 5px 18px var(--pri-glow); }
+
+/* RIDES GRID — 3D FLIP CARDS */
+#rides-section { background:var(--dark2); }
+.rides-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; perspective:1200px; }
+.ride-card { height:390px; perspective:1000px; cursor:pointer; }
+.rc-inner { position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .72s cubic-bezier(.23,1,.32,1); }
+.ride-card:hover .rc-inner { transform:rotateY(180deg); }
+.rc-front, .rc-back { position:absolute; inset:0; border-radius:var(--r); backface-visibility:hidden; overflow:hidden; }
+.rc-front { background:var(--dark3); border:1px solid var(--glassB); }
+.rc-thumb { width:100%; height:63%; display:flex; align-items:center; justify-content:center; font-size:5.5rem; border-radius:var(--r) var(--r) 0 0; }
+.rc-body  { padding:18px 20px; }
+.rc-cat   { font-size:.67rem; font-weight:700; text-transform:uppercase; letter-spacing:2px; padding:4px 12px; border-radius:50px; display:inline-block; margin-bottom:7px; }
+.cat-t { background:rgba(255,59,59,.2);  color:#FF6B6B; border:1px solid rgba(255,59,59,.3); }
+.cat-f { background:rgba(74,222,128,.15);color:#4ADE80; border:1px solid rgba(74,222,128,.3); }
+.cat-k { background:rgba(96,165,250,.15);color:#60A5FA; border:1px solid rgba(96,165,250,.3); }
+.rc-name { font-family:'Righteous',cursive; font-size:1.25rem; }
+.rc-back { transform:rotateY(180deg); display:flex; flex-direction:column; justify-content:center; padding:28px 26px; text-align:center; }
+.rc-back-ico { font-size:3rem; margin-bottom:12px; filter:drop-shadow(0 0 14px currentColor); }
+.rc-back h3 { font-family:'Righteous',cursive; font-size:1.4rem; margin-bottom:10px; }
+.rc-back p  { color:var(--muted); font-size:.84rem; line-height:1.6; margin-bottom:18px; }
+.rc-meta { display:flex; gap:14px; justify-content:center; margin-bottom:20px; }
+.rc-m { display:flex; flex-direction:column; align-items:center; gap:3px; }
+.rc-m .v { font-weight:700; font-size:.93rem; color:var(--primary); }
+.rc-m .l { font-size:.67rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+.rc-btn { padding:10px 24px; border-radius:50px; border:1px solid rgba(255,107,53,.4); background:rgba(255,107,53,.1); color:var(--primary); font-family:'Poppins',sans-serif; font-weight:600; font-size:.84rem; cursor:pointer; transition:var(--ease); text-decoration:none; display:inline-block; }
+.rc-btn:hover { background:var(--grad); border-color:transparent; color:#fff; box-shadow:0 6px 20px var(--pri-glow); }
+
+/* CTA STRIP */
+#cta-strip { background:linear-gradient(135deg,rgba(255,107,53,.1),rgba(155,93,229,.08)); border-top:1px solid var(--glassB); border-bottom:1px solid var(--glassB); padding:70px 0; }
+.cta-inner { text-align:center; max-width:600px; margin:0 auto; padding:0 20px; }
+.cta-inner h2 { font-family:'Righteous',cursive; font-size:clamp(2rem,4vw,3rem); margin-bottom:14px; }
+.cta-inner h2 span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.cta-inner p { color:var(--muted); margin-bottom:32px; line-height:1.7; }
+.cta-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+
+/* Touch tap-to-flip */
+.rc-inner.flipped { transform:rotateY(180deg); }
+
+/* ── SAFETY STATS ── */
+#safety { background:var(--dark); padding:90px 0; }
+.safety-banner { background:linear-gradient(135deg,rgba(255,107,53,.08),rgba(155,93,229,.06)); border:1px solid var(--glassB); border-radius:28px; padding:56px 48px; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+.safety-stats { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+.s-stat { text-align:center; }
+.ss-num { font-family:'Righteous',cursive; font-size:2.8rem; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.ss-lbl { font-size:.77rem; color:var(--muted); text-transform:uppercase; letter-spacing:1.5px; font-weight:500; margin-top:4px; }
+.safety-info h2 { font-family:'Righteous',cursive; font-size:clamp(1.9rem,3vw,2.6rem); line-height:1.1; margin-bottom:14px; }
+.safety-info h2 span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.safety-info p { color:var(--muted); line-height:1.75; margin-bottom:18px; }
+.cert-badges { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+.cert-badge { background:var(--dark3); border:1px solid var(--glassB); border-radius:50px; padding:8px 18px; font-size:.75rem; font-weight:600; display:flex; align-items:center; gap:7px; color:rgba(255,255,255,.8); }
+.cert-badge i { color:var(--primary); }
+
+/* ── RIDE GUIDE ── */
+#ride-guide { background:var(--dark2); padding:90px 0; }
+.guide-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.guide-card { border-radius:var(--r); padding:32px 26px; position:relative; overflow:hidden; }
+.guide-card-t { background:linear-gradient(135deg,rgba(255,59,59,.1),rgba(255,107,53,.06)); border:1px solid rgba(255,59,59,.2); }
+.guide-card-f { background:linear-gradient(135deg,rgba(74,222,128,.08),rgba(96,165,250,.06)); border:1px solid rgba(74,222,128,.2); }
+.guide-card-k { background:linear-gradient(135deg,rgba(96,165,250,.1),rgba(155,93,229,.06)); border:1px solid rgba(96,165,250,.2); }
+.guide-level { font-size:2.4rem; margin-bottom:16px; display:block; }
+.guide-title { font-family:'Righteous',cursive; font-size:1.25rem; margin-bottom:10px; }
+.guide-desc { color:var(--muted); font-size:.84rem; line-height:1.65; margin-bottom:20px; }
+.guide-tags { display:flex; flex-wrap:wrap; gap:8px; }
+.gtag { font-size:.7rem; font-weight:600; padding:5px 12px; border-radius:50px; }
+
+/* ── COMING SOON ── */
+#coming-soon { background:var(--dark); padding:90px 0; }
+.cs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.cs-card { background:var(--dark3); border:1px solid var(--glassB); border-radius:var(--r); overflow:hidden; position:relative; }
+.cs-banner { height:160px; display:flex; align-items:center; justify-content:center; font-size:4.5rem; position:relative; }
+.cs-ribbon { position:absolute; top:16px; left:-28px; background:var(--accent); color:#fff; font-size:.62rem; font-weight:700; letter-spacing:2px; padding:5px 44px; transform:rotate(-45deg); text-transform:uppercase; }
+.cs-body { padding:22px 24px; }
+.cs-name { font-family:'Righteous',cursive; font-size:1.2rem; margin-bottom:8px; }
+.cs-desc { color:var(--muted); font-size:.82rem; line-height:1.6; margin-bottom:16px; }
+.cs-launch { display:flex; align-items:center; gap:8px; font-size:.78rem; color:var(--secondary); font-weight:600; }
+.cs-launch i { font-size:.7rem; }
+
+/* Ride card height on mobile */
+@media (max-width:1000px) {
+  .rides-grid { grid-template-columns:repeat(2,1fr); }
+  .guide-grid { grid-template-columns:1fr; gap:14px; }
+  .cs-grid { grid-template-columns:repeat(2,1fr); }
+  .safety-banner { grid-template-columns:1fr; gap:32px; padding:32px 24px; }
+}
+@media (max-width:600px) {
+  .rides-grid { grid-template-columns:1fr; }
+  .ride-card { height:340px; }
+  section { padding:60px 0; }
+  .filter-bar { gap:8px; }
+  .fbtn { padding:8px 16px; font-size:.8rem; }
+  .safety-stats { grid-template-columns:1fr 1fr; }
+  .cs-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<canvas id="bgCanvas"></canvas>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-in">
+    <a href="joyland.html" class="logo">JOYLAND<small>AMUSEMENT PARK</small></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="joyland.html">Home</a></li>
+      <li><a href="joyland-rides.html" class="active">Rides</a></li>
+      <li><a href="joyland-tickets.html">Tickets</a></li>
+      <li><a href="joyland-booking.html">Booking</a></li>
+      <li><a href="joyland-schools.html">Schools</a></li>
+      <li><a href="joyland-contact.html">Contact</a></li>
+      <li><a href="joyland-booking.html" class="nav-cta">Book Now</a></li>
+    </ul>
+    <div class="ham" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-bg with-img" style="background-image:url('images/joyland_hero.png'); opacity:0.3"></div>
+  <div class="page-hero-over"></div>
+  <div class="page-hero-float pf1">&#127905;</div>
+  <div class="page-hero-float pf2">&#127880;</div>
+  <div class="page-hero-float pf3">&#9889;</div>
+  <div class="page-hero-float pf4">&#127881;</div>
+  <div class="page-hero-content">
+    <div class="section-tag"><i class="fas fa-rocket"></i> Rides &amp; Attractions</div>
+    <h1>Dare To Feel <span class="g">The Thrill</span></h1>
+    <p>From gravity-defying coasters to magical family classics — every ride at Joyland is an adventure waiting to happen. Hover or tap a card to discover the details.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a href="joyland-booking.html" class="btn-p"><i class="fas fa-ticket-alt"></i> Book Tickets</a>
+      <a href="joyland-tickets.html" class="btn-s"><i class="fas fa-tags"></i> View Prices</a>
+    </div>
+  </div>
+</div>
+
+<div class="glow-div"></div>
+
+<!-- RIDES -->
+<section id="rides-section">
+  <div class="wrap">
+    <div class="filter-bar rev">
+      <button class="fbtn act" onclick="filter('all',this)">All Rides</button>
+      <button class="fbtn" onclick="filter('thrill',this)"><i class="fas fa-fire"></i> Thrill</button>
+      <button class="fbtn" onclick="filter('family',this)"><i class="fas fa-users"></i> Family</button>
+      <button class="fbtn" onclick="filter('kids',this)"><i class="fas fa-child"></i> Kids</button>
+    </div>
+
+    <div class="rides-grid" id="ridesGrid">
+
+      <!-- 1 Thunder Dragon -->
+      <div class="ride-card rev" data-cat="thrill">
+        <div class="rc-inner">
+          <div class="rc-front">
+            <div class="rc-thumb with-img" style="background-image:url('images/thunder_vortex.png')"></div>
+            <div class="rc-body"><span class="rc-cat cat-t">Thrill</span><div class="rc-name">Thunder Dragon</div></div>
+          </div>
+          <div class="rc-back" style="background:linear-gradient(135deg,#1a0a2e,#16213e);border:1px solid rgba(155,93,229,.3)">
+            <div class="rc-back-ico" style="color:#B77EF5">&#127905;</div>
+            <h3>Thunder Dragon</h3>
+            <p>Gravity-defying loops at 120 km/h on our signature steel coaster. The ultimate thrill in Pakistan!</p>
+            <div class="rc-meta">
+              <div class="rc-m"><span class="v">120km/h</span><span class="l">Top Speed</span></div>
+              <div class="rc-m"><span class="v">120cm</span><span class="l">Min Height</span></div>
+              <div class="rc-m"><span class="v">3 min</span><span class="l">Duration</span></div>
+            </div>
+            <a href="joyland-booking.html" class="rc-btn">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 Splash Valley -->
+      <div class="ride-card rev" data-cat="thrill" style="transition-delay:.08s">
+        <div class="rc-inner">
+          <div class="rc-front">
+            <div class="rc-thumb with-img" style="background-image:url('images/dino_splash.png')"></div>
+            <div class="rc-body"><span class="rc-cat cat-t">Thrill</span><div class="rc-name">Splash Valley</div></div>
+          </div>
+          <div class="rc-back" style="background:linear-gradient(135deg,#0a1628,#1a2a4a);border:1px solid rgba(79,195,247,.3)">
+            <div class="rc-back-ico" style="color:#4FC3F7">&#128692;</div>
+            <h3>Splash Valley</h3>
+            <p>Massive drops and a guaranteed soaking on Pakistan's wildest water ride!</p>
+            <div class="rc-meta">
+              <div class="rc-m"><span class="v">80km/h</span><span class="l">Top Speed</span></div>
+              <div class="rc-m"><span class="v">110cm</span><span class="l">Min Height</span></div>
+              <div class="rc-m"><span class="v">4 min</span><span class="l">Duration</span></div>
+            </div>
+            <a href="joyland-booking.html" class="rc-btn">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Sky Wheel -->
+      <div class="ride-card rev" data-cat="family" style="transition-delay:.16s">
+        <div class="rc-inner">
+          <div class="rc-front">
+            <div class="rc-thumb with-img" style="background-image:url('images/nebula_swing.png')"></div>
+            <div class="rc-body"><span class="rc-cat cat-f">Family</span><div class="rc-name">Sky Wheel</div></div>
+          </div>
+          <div class="rc-back" style="background:linear-gradient(135deg,#1a1506,#2a2010);border:1px solid rgba(247,201,72,.3)">
+            <div class="rc-back-ico" style="color:var(--secondary)">&#127901;</div>
+            <h3>Sky Wheel</h3>
+            <p>Soar 60 metres above the park in our iconic giant Ferris Wheel for breathtaking city views!</p>
+            <div class="rc-meta">
+              <div class="rc-m"><span class="v">60m</span><span class="l">Height</span></div>
+              <div class="rc-m"><span class="v">All Ages</span><span class="l">Min Height</span></div>
+              <div class="rc-m"><span class="v">8 min</span><span class="l">Duration</span></div>
+            </div>
+            <a href="joyland-booking.html" class="rc-btn">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Carousel Dreams -->
+      <div class="ride-card rev" data-cat="family" style="transition-delay:.24s">
+        <div class="rc-inner">
+          <div class="rc-front">
+            <div class="rc-thumb with-img" style="background-image:url('images/sky_carousel.png')"></div>
+            <div class="rc-body"><span class="rc-cat cat-f">Family</span><div class="rc-name">Carousel Dreams</div></div>
+          </div>
+          <div class="rc-back" style="background:linear-gradient(135deg,#0a1a10,#102a18);border:1px solid rgba(74,222,128,.3)">
+            <div class="rc-back-ico" style="color:#4ADE80">&#127904;</div>
+            <h3>Carousel Dreams</h3>
+            <p>40 hand-carved horses and enchanting music — a timeless storybook experience for all ages.</p>
+            <div class="rc-meta">
+              <div class="rc-m"><span class="v">Classic</span><span class="l">Type</span></div>
+              <div class="rc-m"><span class="v">All Ages</span><span class="l">Min Height</span></div>
+              <div class="rc-m"><span class="v">5 min</span><span class="l">Duration</span></div>
+            </div>
+            <a href="joyland-booking.html" class="rc-btn">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Bumper Blitz -->
+      <div class="ride-card rev" data-cat="family" style="transition-delay:.32s">
+        <div class="rc-inner">
+          <div class="rc-front">
+            <div class="rc-thumb with-img" style="background-image:url('images/dark_labyrinth.png')"></div>
+            <div class="rc-body"><span class="rc-cat cat-f">Family</span><div class="rc-name">Bumper Blitz</div></div>
+          </div>
+          <div class="rc-back" style="background:linear-gradient(135deg,#1a0a0a,#2a1010);border:1px solid rgba(255,107,53,.3)">
+            <div class="rc-back-ico" style="color:var(--primary)">&#128664;</div>
+            <h3>Bumper Blitz</h3>
+            <p>Crash, spin and laugh in our electrifying bumper car arena. Pure chaos, pure fun!</p>
+            <div class="rc-meta">
+              <div class="rc-m"><span class="v">Electric</span><span class="l">Type</span></div>
+              <div class="rc-m"><span class="v">90cm</span><span class="l">Min Height</span></div>
+              <div class="rc-m"><span class="v">5 min</span><span class="l">Duration</span></div>
+            </div>
+            <a href="joyland-booking.html" class="rc-btn">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Rainbow Express -->
+      <div class="ride-card rev" data-cat="kids" style="transition-delay:.4s">
+        <div class="rc-inner">
+          <div class="rc-front">
+            <div class="rc-thumb with-img" style="background-image:url('images/mini_coaster.png')"></div>
+            <div class="rc-body"><span class="rc-cat cat-k">Kids</span><div class="rc-name">Rainbow Express</div></div>
+          </div>
+          <div class="rc-back" style="background:linear-gradient(135deg,#0a1020,#0a1828);border:1px solid rgba(96,165,250,.3)">
+            <div class="rc-back-ico" style="color:#60A5FA">&#128646;</div>
+            <h3>Rainbow Express</h3>
+            <p>An enchanting mini-train journey through Joyland's magical landscape. Perfect for little explorers!</p>
+            <div class="rc-meta">
+              <div class="rc-m"><span class="v">Mini Train</span><span class="l">Type</span></div>
+              <div class="rc-m"><span class="v">No Limit</span><span class="l">Min Height</span></div>
+              <div class="rc-m"><span class="v">10 min</span><span class="l">Duration</span></div>
+            </div>
+            <a href="joyland-booking.html" class="rc-btn">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- SAFETY STATS -->
+<section id="safety">
+  <div class="wrap">
+    <div class="safety-banner rev">
+      <div class="safety-stats">
+        <div class="s-stat"><div class="ss-num">100%</div><div class="ss-lbl">Safety Record</div></div>
+        <div class="s-stat"><div class="ss-num">30</div><div class="ss-lbl">Day Inspections</div></div>
+        <div class="s-stat"><div class="ss-num">25+</div><div class="ss-lbl">Years Operating</div></div>
+        <div class="s-stat"><div class="ss-num">2M+</div><div class="ss-lbl">Safe Riders</div></div>
+      </div>
+      <div class="safety-info">
+        <div class="section-tag"><i class="fas fa-shield-alt"></i> Safety First</div>
+        <h2>Your Safety Is Our <span>Top Priority</span></h2>
+        <p>Every single ride at Joyland undergoes rigorous inspections every 30 days by certified engineers. Our team is trained to international amusement park safety standards — so you can focus on the fun.</p>
+        <p>All rides are equipped with state-of-the-art restraint systems, real-time monitoring sensors, and emergency stop mechanisms tested daily before park opening.</p>
+        <div class="cert-badges">
+          <span class="cert-badge"><i class="fas fa-certificate"></i> ISO 9001 Certified</span>
+          <span class="cert-badge"><i class="fas fa-check-double"></i> ASTM F24 Standards</span>
+          <span class="cert-badge"><i class="fas fa-hard-hat"></i> Daily Safety Checks</span>
+          <span class="cert-badge"><i class="fas fa-first-aid"></i> On-site Medical Team</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- RIDE GUIDE -->
+<section id="ride-guide">
+  <div class="wrap">
+    <div class="center-head rev">
+      <div class="section-tag"><i class="fas fa-map"></i> Ride Guide</div>
+      <h2 class="section-title">Find Your <span>Perfect Ride</span></h2>
+      <p class="section-desc">Not sure which rides are right for you and your group? Use our guide to find the perfect match.</p>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-card guide-card-t rev" style="transition-delay:.05s">
+        <span class="guide-level">&#128293;</span>
+        <div class="guide-title">Thrill Seekers</div>
+        <div class="guide-desc">High speed, big drops, intense G-forces, and loops. Recommended for adults and teens who want maximum adrenaline. Minimum height 110–120cm required.</div>
+        <div class="guide-tags">
+          <span class="gtag" style="background:rgba(255,59,59,.15);color:#FF6B6B;border:1px solid rgba(255,59,59,.25)">Thunder Dragon</span>
+          <span class="gtag" style="background:rgba(255,59,59,.15);color:#FF6B6B;border:1px solid rgba(255,59,59,.25)">Splash Valley</span>
+        </div>
+      </div>
+      <div class="guide-card guide-card-f rev" style="transition-delay:.1s">
+        <span class="guide-level">&#128106;</span>
+        <div class="guide-title">Family Fun</div>
+        <div class="guide-desc">Exciting but accessible for all ages. These rides strike the perfect balance — thrilling enough to get your heart pumping but gentle enough for the whole family.</div>
+        <div class="guide-tags">
+          <span class="gtag" style="background:rgba(74,222,128,.12);color:#4ADE80;border:1px solid rgba(74,222,128,.25)">Sky Wheel</span>
+          <span class="gtag" style="background:rgba(74,222,128,.12);color:#4ADE80;border:1px solid rgba(74,222,128,.25)">Carousel Dreams</span>
+          <span class="gtag" style="background:rgba(74,222,128,.12);color:#4ADE80;border:1px solid rgba(74,222,128,.25)">Bumper Blitz</span>
+        </div>
+      </div>
+      <div class="guide-card guide-card-k rev" style="transition-delay:.15s">
+        <span class="guide-level">&#128102;</span>
+        <div class="guide-title">Little Explorers</div>
+        <div class="guide-desc">Gentle, magical, and completely safe rides designed specifically for young children. No height requirement — suitable from toddlers to age 10.</div>
+        <div class="guide-tags">
+          <span class="gtag" style="background:rgba(96,165,250,.12);color:#60A5FA;border:1px solid rgba(96,165,250,.25)">Rainbow Express</span>
+          <span class="gtag" style="background:rgba(96,165,250,.12);color:#60A5FA;border:1px solid rgba(96,165,250,.25)">Mini Carousel</span>
+          <span class="gtag" style="background:rgba(96,165,250,.12);color:#60A5FA;border:1px solid rgba(96,165,250,.25)">Kiddie Coaster</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- COMING SOON -->
+<section id="coming-soon">
+  <div class="wrap">
+    <div class="center-head rev">
+      <div class="section-tag"><i class="fas fa-star"></i> New Attractions</div>
+      <h2 class="section-title">Coming <span>Very Soon</span></h2>
+      <p class="section-desc">We're always expanding. These brand-new rides and attractions are launching at Joyland in 2026.</p>
+    </div>
+    <div class="cs-grid">
+      <div class="cs-card rev" style="transition-delay:.05s">
+        <div class="cs-banner" style="background:linear-gradient(135deg,#0a0520,#16082e)">
+          <span class="cs-ribbon">Coming Soon</span>
+          <span>&#128752;</span>
+        </div>
+        <div class="cs-body">
+          <div class="cs-name">Vortex Velocity</div>
+          <div class="cs-desc">Pakistan's first inverted roller coaster — ride upside-down at 140 km/h over the entire park. Pure madness awaits.</div>
+          <div class="cs-launch"><i class="fas fa-calendar-alt"></i> Launching August 2026</div>
+        </div>
+      </div>
+      <div class="cs-card rev" style="transition-delay:.1s">
+        <div class="cs-banner" style="background:linear-gradient(135deg,#061420,#0c2040)">
+          <span class="cs-ribbon">Coming Soon</span>
+          <span>&#128421;</span>
+        </div>
+        <div class="cs-body">
+          <div class="cs-name">Aqua Infinity Park</div>
+          <div class="cs-desc">A brand-new 2-acre water park zone with wave pools, tube slides, and a lazy river — a full water adventure within Joyland.</div>
+          <div class="cs-launch"><i class="fas fa-calendar-alt"></i> Launching Summer 2026</div>
+        </div>
+      </div>
+      <div class="cs-card rev" style="transition-delay:.15s">
+        <div class="cs-banner" style="background:linear-gradient(135deg,#080816,#121228)">
+          <span class="cs-ribbon">Coming Soon</span>
+          <span>&#129302;</span>
+        </div>
+        <div class="cs-body">
+          <div class="cs-name">Galaxy VR Zone</div>
+          <div class="cs-desc">Next-gen virtual reality pods with 6 immersive experiences — from deep space exploration to haunted adventure. Reality optional.</div>
+          <div class="cs-launch"><i class="fas fa-calendar-alt"></i> Launching October 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- CTA -->
+<section id="cta-strip">
+  <div class="cta-inner rev">
+    <h2>Ready to <span>Experience the Thrill?</span></h2>
+    <p>Book your tickets now and skip the queue. Get instant QR-coded e-tickets delivered to your phone.</p>
+    <div class="cta-btns">
+      <a href="joyland-booking.html" class="btn-p"><i class="fas fa-ticket-alt"></i> Book Tickets Now</a>
+      <a href="joyland-tickets.html" class="btn-s"><i class="fas fa-tags"></i> View All Prices</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div class="foot-brand"><div class="foot-logo">JOYLAND</div><p>Pakistan's premier amusement park delivering world-class thrills since 1999.</p><div class="socials"><a href="#" class="soc"><i class="fab fa-facebook-f"></i></a><a href="#" class="soc"><i class="fab fa-instagram"></i></a><a href="#" class="soc"><i class="fab fa-youtube"></i></a><a href="#" class="soc"><i class="fab fa-tiktok"></i></a></div></div>
+      <div><div class="foot-col-title">Rides</div><ul class="foot-links"><li><a href="#">Thunder Dragon</a></li><li><a href="#">Splash Valley</a></li><li><a href="#">Sky Wheel</a></li><li><a href="#">Rainbow Express</a></li></ul></div>
+      <div><div class="foot-col-title">Visit</div><ul class="foot-links"><li><a href="joyland-tickets.html">Ticket Prices</a></li><li><a href="joyland-booking.html">Book Now</a></li><li><a href="joyland-schools.html">School Trips</a></li><li><a href="#">Park Map</a></li></ul></div>
+      <div><div class="foot-col-title">Company</div><ul class="foot-links"><li><a href="joyland.html">About Us</a></li><li><a href="joyland-contact.html">Contact</a></li><li><a href="#">Safety Info</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>&copy; 2026 Joyland Amusement Park. All rights reserved.</span><span>Made with &#10084;&#65039; in Lahore</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+<script src="joyland-main.js"></script>
+<script>
+function filter(cat, btn) {
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('act'));
+  btn.classList.add('act');
+  document.querySelectorAll('.ride-card').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

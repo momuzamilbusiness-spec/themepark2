@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyland | Ticket Passes</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="joyland-styles.css">
+<style>
+section { position:relative; z-index:1; padding:90px 0; }
+
+/* HERO */
+.page-hero-bg { background:linear-gradient(135deg,#0f0a00 0%,#1e1000 40%,#0a0514 100%); }
+.page-hero-content h1 .g { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.pf1 { top:20%; right:8%; font-size:3rem; color:var(--secondary); animation-delay:0s; }
+.pf2 { top:40%; right:4%; font-size:2rem; color:var(--primary); animation-delay:1s; }
+.pf3 { bottom:25%; right:14%; font-size:2.2rem; color:#B77EF5; animation-delay:.5s; }
+
+/* TICKETS GRID */
+#tickets { background:var(--dark); }
+.tickets-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; perspective:2000px; }
+.ticket-card {
+  background:var(--dark3); border:1px solid var(--glassB); border-radius:var(--r);
+  padding:32px 22px; position:relative; overflow:hidden; transition:var(--ease);
+  transform-style:preserve-3d; cursor:pointer;
+}
+.ticket-card:hover { transform:translateY(-10px) rotateX(4deg); box-shadow:0 28px 56px rgba(0,0,0,.5),0 0 28px rgba(255,107,53,.16); border-color:rgba(255,107,53,.42); }
+.ticket-card.feat { border-color:rgba(255,107,53,.5); background:linear-gradient(135deg,rgba(255,107,53,.08),rgba(155,93,229,.07)); }
+.ticket-card.feat::after { content:'POPULAR'; position:absolute; top:22px; right:-28px; background:var(--grad); color:#fff; font-size:.6rem; font-weight:700; letter-spacing:2px; padding:5px 38px; transform:rotate(45deg); }
+.t-icon { font-size:2.6rem; margin-bottom:18px; display:block; }
+.t-name { font-family:'Righteous',cursive; font-size:1.18rem; margin-bottom:4px; }
+.t-desc { color:var(--muted); font-size:.79rem; margin-bottom:22px; line-height:1.5; }
+.t-price { display:flex; align-items:baseline; gap:4px; margin-bottom:22px; }
+.t-curr { font-size:.94rem; font-weight:600; color:var(--primary); }
+.t-amt  { font-family:'Righteous',cursive; font-size:2.75rem; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.t-per  { font-size:.77rem; color:var(--muted); }
+.t-feats { list-style:none; margin-bottom:24px; }
+.t-feats li { display:flex; align-items:center; gap:10px; font-size:.81rem; color:rgba(255,255,255,.72); padding:7px 0; border-bottom:1px solid var(--glassB); }
+.t-feats li:last-child { border:none; }
+.t-feats i { width:16px; flex-shrink:0; font-size:.77rem; }
+.chk { color:var(--primary) !important; }
+.crs { color:#444 !important; }
+.t-btn { width:100%; padding:13px; border-radius:12px; border:1px solid rgba(255,107,53,.35); background:rgba(255,107,53,.08); color:var(--primary); font-family:'Poppins',sans-serif; font-weight:600; font-size:.87rem; cursor:pointer; transition:var(--ease); text-decoration:none; display:block; text-align:center; }
+.t-btn:hover, .ticket-card.feat .t-btn { background:var(--grad); border-color:transparent; color:#fff; box-shadow:0 7px 22px var(--pri-glow); }
+
+/* COMPARISON TABLE */
+#compare { background:var(--dark2); }
+.compare-table { width:100%; border-collapse:collapse; }
+.compare-table th { padding:16px 20px; text-align:left; font-family:'Righteous',cursive; font-size:.88rem; color:var(--primary); border-bottom:2px solid rgba(255,107,53,.25); }
+.compare-table th:first-child { color:rgba(255,255,255,.7); }
+.compare-table td { padding:14px 20px; font-size:.84rem; border-bottom:1px solid var(--glassB); color:rgba(255,255,255,.75); }
+.compare-table tr:last-child td { border:none; }
+.compare-table tr:hover td { background:rgba(255,107,53,.04); }
+.compare-table td:first-child { font-weight:600; color:rgba(255,255,255,.9); }
+.compare-table .yes { color:#4ADE80; font-weight:700; }
+.compare-table .no  { color:#555; }
+.compare-table .hl  { color:var(--secondary); font-weight:700; }
+
+/* FAQ */
+#faq { background:var(--dark); }
+.faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.faq-item { background:var(--dark3); border:1px solid var(--glassB); border-radius:16px; padding:22px 24px; cursor:pointer; transition:var(--ease); }
+.faq-item:hover { border-color:rgba(255,107,53,.35); background:rgba(255,107,53,.04); }
+.faq-q { font-weight:600; font-size:.9rem; display:flex; align-items:center; justify-content:space-between; gap:14px; }
+.faq-q i { color:var(--primary); transition:transform .3s; flex-shrink:0; }
+.faq-a { font-size:.83rem; color:var(--muted); line-height:1.65; margin-top:12px; display:none; }
+.faq-item.open .faq-a { display:block; }
+.faq-item.open .faq-q i { transform:rotate(180deg); }
+
+/* ── HOW IT WORKS ── */
+#how { background:var(--dark2); }
+.how-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; position:relative; }
+.how-grid::before { content:''; position:absolute; top:40px; left:12%; right:12%; height:2px; background:linear-gradient(90deg,var(--primary),var(--secondary),var(--accent),transparent); opacity:.3; pointer-events:none; }
+.how-step { text-align:center; position:relative; }
+.how-num { width:72px; height:72px; border-radius:50%; background:var(--grad); display:flex; align-items:center; justify-content:center; font-family:'Righteous',cursive; font-size:1.6rem; color:#fff; margin:0 auto 20px; box-shadow:0 8px 24px var(--pri-glow); position:relative; z-index:1; }
+.how-title { font-family:'Righteous',cursive; font-size:1.05rem; margin-bottom:10px; }
+.how-desc { font-size:.82rem; color:var(--muted); line-height:1.65; }
+
+/* ── SPECIAL OFFERS ── */
+#offers { background:var(--dark); }
+.offers-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.offer-card { background:var(--dark3); border:1px solid var(--glassB); border-radius:var(--r); padding:30px 26px; position:relative; overflow:hidden; transition:var(--ease); }
+.offer-card:hover { transform:translateY(-6px); border-color:rgba(247,201,72,.35); box-shadow:0 20px 48px rgba(0,0,0,.45); }
+.offer-badge { position:absolute; top:18px; right:18px; background:rgba(247,201,72,.15); border:1px solid rgba(247,201,72,.3); color:var(--secondary); font-family:'Righteous',cursive; font-size:.75rem; padding:5px 12px; border-radius:50px; letter-spacing:1px; }
+.offer-ico { font-size:2.4rem; margin-bottom:16px; display:block; }
+.offer-title { font-family:'Righteous',cursive; font-size:1.15rem; margin-bottom:8px; }
+.offer-desc { color:var(--muted); font-size:.83rem; line-height:1.65; margin-bottom:18px; }
+.offer-list { list-style:none; display:flex; flex-direction:column; gap:8px; margin-bottom:20px; }
+.offer-list li { display:flex; align-items:center; gap:9px; font-size:.82rem; color:rgba(255,255,255,.75); }
+.offer-list i { color:var(--secondary); font-size:.75rem; width:14px; }
+.offer-cta { display:inline-flex; align-items:center; gap:7px; color:var(--primary); font-size:.83rem; font-weight:600; text-decoration:none; border:1px solid rgba(255,107,53,.3); border-radius:50px; padding:8px 18px; transition:var(--ease); }
+.offer-cta:hover { background:rgba(255,107,53,.1); border-color:var(--primary); }
+
+/* ── GROUP BOOKING ── */
+#group-cta { background:var(--dark2); padding:90px 0; }
+.group-inner { background:linear-gradient(135deg,rgba(155,93,229,.1),rgba(255,107,53,.07)); border:1px solid rgba(155,93,229,.2); border-radius:28px; padding:60px 56px; display:grid; grid-template-columns:1fr auto; gap:48px; align-items:center; }
+.group-info h2 { font-family:'Righteous',cursive; font-size:clamp(2rem,3.5vw,2.8rem); line-height:1.1; margin-bottom:14px; }
+.group-info h2 span { background:var(--gradA); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.group-info p { color:var(--muted); line-height:1.75; margin-bottom:22px; max-width:560px; }
+.group-perks { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.gp { display:flex; align-items:center; gap:9px; font-size:.83rem; color:rgba(255,255,255,.8); }
+.gp i { color:var(--accent); width:16px; font-size:.75rem; }
+.group-actions { display:flex; flex-direction:column; gap:12px; align-items:center; white-space:nowrap; }
+
+@media (max-width:1100px) { .tickets-grid { grid-template-columns:repeat(2,1fr); } .how-grid { grid-template-columns:repeat(2,1fr); } .how-grid::before { display:none; } }
+@media (max-width:900px)  { .offers-grid { grid-template-columns:1fr; } .group-inner { grid-template-columns:1fr; padding:32px 24px; gap:28px; } .group-actions { flex-direction:row; } }
+@media (max-width:700px) {
+  .tickets-grid { grid-template-columns:1fr; }
+  .faq-grid { grid-template-columns:1fr; }
+  section { padding:60px 0; }
+  #compare .wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .compare-table { min-width:520px; }
+  .compare-table th, .compare-table td { padding:12px 14px; font-size:.78rem; }
+  .ticket-card:hover { transform:none; }
+  .how-grid { grid-template-columns:1fr 1fr; gap:16px; }
+  .group-actions { flex-direction:column; align-items:stretch; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<canvas id="bgCanvas"></canvas>
+
+<nav id="navbar">
+  <div class="nav-in">
+    <a href="joyland.html" class="logo">JOYLAND<small>AMUSEMENT PARK</small></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="joyland.html">Home</a></li>
+      <li><a href="joyland-rides.html">Rides</a></li>
+      <li><a href="joyland-tickets.html" class="active">Tickets</a></li>
+      <li><a href="joyland-booking.html">Booking</a></li>
+      <li><a href="joyland-schools.html">Schools</a></li>
+      <li><a href="joyland-contact.html">Contact</a></li>
+      <li><a href="joyland-booking.html" class="nav-cta">Book Now</a></li>
+    </ul>
+    <div class="ham" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg with-img" style="background-image:url('images/tickets_hero.png'); opacity:0.4"></div>
+  <div class="page-hero-over"></div>
+  <div class="page-hero-float pf1">&#127903;</div>
+  <div class="page-hero-float pf2">&#11088;</div>
+  <div class="page-hero-float pf3">&#127881;</div>
+  <div class="page-hero-content">
+    <div class="section-tag"><i class="fas fa-ticket-alt"></i> Ticket Passes</div>
+    <h1>Choose Your <span class="g">Adventure Pass</span></h1>
+    <p>Every ticket unlocks a world of unforgettable experiences. Pick the pass that is perfect for you and your loved ones — from solo thrillseekers to whole families.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a href="joyland-booking.html" class="btn-p"><i class="fas fa-calendar-check"></i> Book Now</a>
+      <a href="#compare" class="btn-s"><i class="fas fa-table"></i> Compare Passes</a>
+    </div>
+  </div>
+</div>
+
+<div class="glow-div"></div>
+
+<!-- TICKETS -->
+<section id="tickets">
+  <div class="wrap">
+    <div class="center-head rev">
+      <div class="section-tag"><i class="fas fa-star"></i> Our Passes</div>
+      <h2 class="section-title">Passes for <span>Every Adventurer</span></h2>
+      <p class="section-desc">Flexible options for individuals, families, and VIP seekers. All tickets include full safety insurance and park access.</p>
+    </div>
+    <div class="tickets-grid">
+
+      <div class="ticket-card rev">
+        <span class="t-icon">&#128103;</span>
+        <div class="t-name">Child Pass</div>
+        <div class="t-desc">Ages 3–12. All kid-friendly rides &amp; attractions.</div>
+        <div class="t-price"><span class="t-curr">PKR</span><span class="t-amt">800</span><span class="t-per">/ person</span></div>
+        <ul class="t-feats">
+          <li><i class="fas fa-check chk"></i> All Kids Zone Rides</li>
+          <li><i class="fas fa-check chk"></i> Carousel Access</li>
+          <li><i class="fas fa-check chk"></i> Rainbow Express</li>
+          <li><i class="fas fa-check chk"></i> Supervised Play Area</li>
+          <li><i class="fas fa-times crs"></i> Thrill Rides</li>
+        </ul>
+        <a href="joyland-booking.html" class="t-btn">Get Pass</a>
+      </div>
+
+      <div class="ticket-card feat rev" style="transition-delay:.1s">
+        <span class="t-icon">&#128104;</span>
+        <div class="t-name">Adult Pass</div>
+        <div class="t-desc">Ages 13+. Full access to all rides and attractions.</div>
+        <div class="t-price"><span class="t-curr">PKR</span><span class="t-amt">1500</span><span class="t-per">/ person</span></div>
+        <ul class="t-feats">
+          <li><i class="fas fa-check chk"></i> ALL Rides Access</li>
+          <li><i class="fas fa-check chk"></i> Thunder Dragon</li>
+          <li><i class="fas fa-check chk"></i> Splash Valley</li>
+          <li><i class="fas fa-check chk"></i> Sky Wheel</li>
+          <li><i class="fas fa-check chk"></i> Bumper Blitz</li>
+        </ul>
+        <a href="joyland-booking.html" class="t-btn">Get Pass</a>
+      </div>
+
+      <div class="ticket-card rev" style="transition-delay:.2s">
+        <span class="t-icon">&#128106;</span>
+        <div class="t-name">Family Pack</div>
+        <div class="t-desc">2 Adults + 2 Children. Best value for families.</div>
+        <div class="t-price"><span class="t-curr">PKR</span><span class="t-amt">4500</span><span class="t-per">/ family</span></div>
+        <ul class="t-feats">
+          <li><i class="fas fa-check chk"></i> ALL Rides Access</li>
+          <li><i class="fas fa-check chk"></i> 4 People Included</li>
+          <li><i class="fas fa-check chk"></i> Priority Boarding</li>
+          <li><i class="fas fa-check chk"></i> Free Parking</li>
+          <li><i class="fas fa-check chk"></i> 10% Food Discount</li>
+        </ul>
+        <a href="joyland-booking.html" class="t-btn">Get Pass</a>
+      </div>
+
+      <div class="ticket-card rev" style="transition-delay:.3s">
+        <span class="t-icon">&#128081;</span>
+        <div class="t-name">VIP All-Access</div>
+        <div class="t-desc">The ultimate Joyland experience with exclusive perks.</div>
+        <div class="t-price"><span class="t-curr">PKR</span><span class="t-amt">3000</span><span class="t-per">/ person</span></div>
+        <ul class="t-feats">
+          <li><i class="fas fa-check chk"></i> Unlimited All Rides</li>
+          <li><i class="fas fa-check chk"></i> Skip-the-Line Pass</li>
+          <li><i class="fas fa-check chk"></i> VIP Lounge Access</li>
+          <li><i class="fas fa-check chk"></i> Free Meals Included</li>
+          <li><i class="fas fa-check chk"></i> Souvenir Gift Pack</li>
+        </ul>
+        <a href="joyland-booking.html" class="t-btn">Get Pass</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- COMPARISON -->
+<section id="compare">
+  <div class="wrap">
+    <div class="center-head rev">
+      <div class="section-tag"><i class="fas fa-table"></i> Comparison</div>
+      <h2 class="section-title">What's <span>Included</span></h2>
+    </div>
+    <div style="overflow-x:auto" class="rev">
+      <table class="compare-table">
+        <thead><tr><th>Feature</th><th>&#128103; Child</th><th>&#128104; Adult</th><th>&#128106; Family</th><th>&#128081; VIP</th></tr></thead>
+        <tbody>
+          <tr><td>All Kids Rides</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Thrill Rides</td><td class="no">&#10007;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Sky Wheel &amp; Ferris</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Priority Boarding</td><td class="no">&#10007;</td><td class="no">&#10007;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Skip-the-Line</td><td class="no">&#10007;</td><td class="no">&#10007;</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Free Parking</td><td class="no">&#10007;</td><td class="no">&#10007;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Meals Included</td><td class="no">&#10007;</td><td class="no">&#10007;</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>VIP Lounge</td><td class="no">&#10007;</td><td class="no">&#10007;</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
+          <tr><td><strong>Price</strong></td><td class="hl">PKR 800</td><td class="hl">PKR 1,500</td><td class="hl">PKR 4,500</td><td class="hl">PKR 3,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="center-head rev">
+      <div class="section-tag"><i class="fas fa-question-circle"></i> FAQ</div>
+      <h2 class="section-title">Frequently <span>Asked Questions</span></h2>
+    </div>
+    <div class="faq-grid rev">
+      <div class="faq-item" onclick="toggleFAQ(this)"><div class="faq-q">Can I upgrade my ticket on the day?<i class="fas fa-chevron-down"></i></div><div class="faq-a">Yes! Ticket upgrades are available at the park counter. Simply pay the difference between your current pass and the desired tier.</div></div>
+      <div class="faq-item" onclick="toggleFAQ(this)"><div class="faq-q">Is there an age limit for thrill rides?<i class="fas fa-chevron-down"></i></div><div class="faq-a">Most thrill rides require a minimum height of 110–120 cm. Children under the required height can enjoy all Kids Zone and Family rides.</div></div>
+      <div class="faq-item" onclick="toggleFAQ(this)"><div class="faq-q">Do tickets expire?<i class="fas fa-chevron-down"></i></div><div class="faq-a">Tickets are valid for the specific date selected at booking. Date changes are free up to 48 hours before your visit.</div></div>
+      <div class="faq-item" onclick="toggleFAQ(this)"><div class="faq-q">Is the Family Pack for exactly 2+2?<i class="fas fa-chevron-down"></i></div><div class="faq-a">The Family Pack covers 2 adults and 2 children. For larger groups, we recommend purchasing additional individual passes or contacting us for group pricing.</div></div>
+      <div class="faq-item" onclick="toggleFAQ(this)"><div class="faq-q">Are senior citizen discounts available?<i class="fas fa-chevron-down"></i></div><div class="faq-a">Yes! Visitors aged 60+ receive a 20% discount on Adult passes. Please bring valid ID to the ticket counter.</div></div>
+      <div class="faq-item" onclick="toggleFAQ(this)"><div class="faq-q">Can I get a refund?<i class="fas fa-chevron-down"></i></div><div class="faq-a">Full refunds are available if cancelled more than 48 hours in advance. For same-day cancellations, we offer a free rescheduling option.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <div class="center-head rev">
+      <div class="section-tag"><i class="fas fa-list-ol"></i> How It Works</div>
+      <h2 class="section-title">Book in <span>3 Simple Steps</span></h2>
+      <p class="section-desc">From choosing your pass to walking through our gates — the whole process takes under 3 minutes.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-step rev" style="transition-delay:.05s">
+        <div class="how-num">1</div>
+        <div class="how-title">Pick Your Pass</div>
+        <div class="how-desc">Choose from Child, Adult, Family, or VIP based on your group and the kind of experience you want.</div>
+      </div>
+      <div class="how-step rev" style="transition-delay:.1s">
+        <div class="how-num">2</div>
+        <div class="how-title">Select Your Date</div>
+        <div class="how-desc">Choose your visit date and the number of people. Dates can be changed free of charge up to 48 hours before.</div>
+      </div>
+      <div class="how-step rev" style="transition-delay:.15s">
+        <div class="how-num">3</div>
+        <div class="how-title">Pay Securely</div>
+        <div class="how-desc">Pay via credit card, debit card, JazzCash, or EasyPaisa. All transactions are 256-bit encrypted.</div>
+      </div>
+      <div class="how-step rev" style="transition-delay:.2s">
+        <div class="how-num">4</div>
+        <div class="how-title">Show &amp; Enjoy!</div>
+        <div class="how-desc">Receive your QR-coded e-ticket instantly. Show it at the gate — no printing needed. Pure joy awaits!</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px">
+      <a href="joyland-booking.html" class="btn-p" style="font-size:1rem;padding:15px 40px"><i class="fas fa-ticket-alt"></i> Book Tickets Now</a>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- SPECIAL OFFERS -->
+<section id="offers">
+  <div class="wrap">
+    <div class="center-head rev">
+      <div class="section-tag"><i class="fas fa-tags"></i> Exclusive Deals</div>
+      <h2 class="section-title">Special <span>Offers &amp; Discounts</span></h2>
+      <p class="section-desc">We believe great experiences should be accessible for everyone. Enjoy our ongoing discount programmes.</p>
+    </div>
+    <div class="offers-grid">
+      <div class="offer-card rev" style="transition-delay:.05s">
+        <span class="offer-badge">Up to 25% OFF</span>
+        <span class="offer-ico">&#127979;</span>
+        <div class="offer-title">Student Discount</div>
+        <div class="offer-desc">Full-time students from any institution get an exclusive 25% discount on Adult passes every day of the week.</div>
+        <ul class="offer-list">
+          <li><i class="fas fa-check"></i> Valid student ID required</li>
+          <li><i class="fas fa-check"></i> Applies at ticket counter</li>
+          <li><i class="fas fa-check"></i> Available all year round</li>
+        </ul>
+        <a href="joyland-booking.html" class="offer-cta"><i class="fas fa-arrow-right"></i> Claim Discount</a>
+      </div>
+      <div class="offer-card rev" style="transition-delay:.1s">
+        <span class="offer-badge">20% OFF</span>
+        <span class="offer-ico">&#128116;</span>
+        <div class="offer-title">Senior Citizen Discount</div>
+        <div class="offer-desc">Visitors aged 60 and above receive 20% off Adult passes. Because joy has no age limit.</div>
+        <ul class="offer-list">
+          <li><i class="fas fa-check"></i> Valid CNIC required</li>
+          <li><i class="fas fa-check"></i> Available all year round</li>
+          <li><i class="fas fa-check"></i> Combinable with Family Pack</li>
+        </ul>
+        <a href="joyland-booking.html" class="offer-cta"><i class="fas fa-arrow-right"></i> Claim Discount</a>
+      </div>
+      <div class="offer-card rev" style="transition-delay:.15s">
+        <span class="offer-badge">Up to 30% OFF</span>
+        <span class="offer-ico">&#127775;</span>
+        <div class="offer-title">Tuesday &amp; Wednesday Deal</div>
+        <div class="offer-desc">Visit on a Tuesday or Wednesday and get 30% off any pass. More savings, same full experience — just quieter queues!</div>
+        <ul class="offer-list">
+          <li><i class="fas fa-check"></i> No promo code needed</li>
+          <li><i class="fas fa-check"></i> Applies online and at gate</li>
+          <li><i class="fas fa-check"></i> All passes eligible</li>
+        </ul>
+        <a href="joyland-booking.html" class="offer-cta"><i class="fas fa-arrow-right"></i> Book Midweek</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- GROUP BOOKING CTA -->
+<section id="group-cta">
+  <div class="wrap">
+    <div class="group-inner rev">
+      <div class="group-info">
+        <div class="section-tag"><i class="fas fa-users"></i> Group Bookings</div>
+        <h2>Bringing a Crowd? <span>We've Got You Covered</span></h2>
+        <p>Groups of 15 or more receive exclusive pricing, dedicated entry lanes, and a personal park liaison. Schools, corporate teams, birthday parties — we handle everything.</p>
+        <div class="group-perks">
+          <div class="gp"><i class="fas fa-check"></i> Dedicated group entrance</div>
+          <div class="gp"><i class="fas fa-check"></i> Custom catering packages</div>
+          <div class="gp"><i class="fas fa-check"></i> Free organiser's pass</div>
+          <div class="gp"><i class="fas fa-check"></i> Flexible payment options</div>
+          <div class="gp"><i class="fas fa-check"></i> Group discount from 15+</div>
+          <div class="gp"><i class="fas fa-check"></i> Personal event coordinator</div>
+        </div>
+      </div>
+      <div class="group-actions">
+        <a href="joyland-schools.html" class="btn-p" style="font-size:.92rem"><i class="fas fa-school"></i> School Programs</a>
+        <a href="joyland-contact.html" class="btn-s" style="font-size:.92rem"><i class="fas fa-phone"></i> Contact Us</a>
+        <div style="font-size:.75rem;color:var(--muted);text-align:center;margin-top:4px">Groups of 15+ only</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div class="foot-brand"><div class="foot-logo">JOYLAND</div><p>Pakistan's premier amusement park delivering world-class thrills since 1999.</p><div class="socials"><a href="#" class="soc"><i class="fab fa-facebook-f"></i></a><a href="#" class="soc"><i class="fab fa-instagram"></i></a><a href="#" class="soc"><i class="fab fa-youtube"></i></a><a href="#" class="soc"><i class="fab fa-tiktok"></i></a></div></div>
+      <div><div class="foot-col-title">Passes</div><ul class="foot-links"><li><a href="#">Child Pass</a></li><li><a href="#">Adult Pass</a></li><li><a href="#">Family Pack</a></li><li><a href="#">VIP All-Access</a></li></ul></div>
+      <div><div class="foot-col-title">Visit</div><ul class="foot-links"><li><a href="joyland-rides.html">Rides</a></li><li><a href="joyland-booking.html">Book Now</a></li><li><a href="joyland-schools.html">Schools</a></li><li><a href="#">Park Hours</a></li></ul></div>
+      <div><div class="foot-col-title">Company</div><ul class="foot-links"><li><a href="joyland.html">Home</a></li><li><a href="joyland-contact.html">Contact</a></li><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>&copy; 2026 Joyland Amusement Park. All rights reserved.</span><span>Made with &#10084;&#65039; in Lahore</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+<script src="joyland-main.js"></script>
+<script>
+function toggleFAQ(el) {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+}
+</script>
+</body>
+</html>

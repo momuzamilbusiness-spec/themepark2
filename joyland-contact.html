@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyland | Contact Us</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="joyland-styles.css">
+<style>
+section { position:relative; z-index:1; padding:90px 0; }
+
+/* HERO */
+.page-hero-bg { background:linear-gradient(135deg,#060412 0%,#0e0820 50%,#060c12 100%); }
+.page-hero-content h1 .g { background:linear-gradient(135deg,#F472B6,#9B5DE5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.pf1 { top:20%; right:9%; font-size:2.8rem; color:#F472B6; animation-delay:0s; }
+.pf2 { top:38%; right:4%; font-size:2rem; color:var(--accent); animation-delay:1s; }
+.pf3 { bottom:24%; right:18%; font-size:2.2rem; color:var(--primary); animation-delay:.5s; }
+.pf4 { top:24%; left:5%; font-size:1.9rem; color:var(--secondary); animation-delay:.8s; }
+
+/* CONTACT SECTION */
+#contact { background:var(--dark2); }
+.contact-grid { display:grid; grid-template-columns:1fr 1.5fr; gap:56px; align-items:start; }
+
+/* INFO SIDE */
+.c-cards { display:flex; flex-direction:column; gap:16px; }
+.c-card { background:var(--dark3); border:1px solid var(--glassB); border-radius:18px; padding:22px; display:flex; align-items:flex-start; gap:16px; transition:var(--ease); }
+.c-card:hover { border-color:rgba(244,114,182,.35); transform:translateX(5px); background:rgba(244,114,182,.03); }
+.c-ico { width:48px; height:48px; border-radius:14px; background:rgba(255,107,53,.1); border:1px solid rgba(255,107,53,.2); display:flex; align-items:center; justify-content:center; font-size:1.15rem; color:var(--primary); flex-shrink:0; }
+.c-title { font-weight:700; font-size:.9rem; margin-bottom:4px; }
+.c-val   { color:var(--muted); font-size:.82rem; line-height:1.55; }
+
+/* MAP PLACEHOLDER */
+.map-ph { width:100%; height:210px; background:var(--dark4); border:1px solid var(--glassB); border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:var(--muted); font-size:.86rem; margin-top:18px; cursor:pointer; transition:var(--ease); text-align:center; padding:20px; }
+.map-ph:hover { border-color:rgba(255,107,53,.3); }
+.map-ph i { font-size:2rem; color:var(--primary); }
+
+/* FORM SIDE */
+.cf-card { background:var(--dark3); border:1px solid var(--glassB); border-radius:26px; padding:40px; }
+.cf-card h3 { font-family:'Righteous',cursive; font-size:1.7rem; margin-bottom:4px; }
+.cf-card > p { color:var(--muted); font-size:.82rem; margin-bottom:26px; }
+.contact-submit { width:100%; padding:15px; border-radius:14px; border:none; background:var(--grad); color:#fff; font-family:'Poppins',sans-serif; font-size:.96rem; font-weight:700; cursor:pointer; transition:var(--ease); box-shadow:0 8px 22px var(--pri-glow); }
+.contact-submit:hover { transform:translateY(-3px); box-shadow:0 14px 30px rgba(255,107,53,.5); }
+
+/* QUICK LINKS */
+#quick { background:var(--dark); }
+.quick-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.quick-card { background:var(--dark3); border:1px solid var(--glassB); border-radius:var(--r); padding:28px 22px; text-align:center; text-decoration:none; color:#fff; transition:var(--ease); display:flex; flex-direction:column; align-items:center; gap:12px; }
+.quick-card:hover { border-color:rgba(255,107,53,.4); transform:translateY(-6px); box-shadow:0 18px 40px rgba(0,0,0,.4); background:rgba(255,107,53,.04); }
+.qc-ico { font-size:2.4rem; filter:drop-shadow(0 0 10px currentColor); }
+.qc-title { font-family:'Righteous',cursive; font-size:1rem; }
+.qc-sub { font-size:.77rem; color:var(--muted); }
+
+/* OFFICE HOURS */
+#hours { background:var(--dark2); padding:70px 0; }
+.hours-center { max-width:800px; margin:0 auto; text-align:center; }
+.hours-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:40px; }
+.hour-card { background:var(--dark3); border:1px solid var(--glassB); border-radius:16px; padding:24px; }
+.hour-day  { font-weight:700; font-size:.88rem; margin-bottom:8px; color:#fff; }
+.hour-time { font-family:'Righteous',cursive; font-size:1.15rem; color:var(--primary); }
+.hour-note { font-size:.74rem; color:var(--muted); margin-top:5px; }
+
+@media (max-width:900px) {
+  .contact-grid { grid-template-columns:1fr; gap:32px; }
+  .quick-grid { grid-template-columns:repeat(2,1fr); }
+  .hours-grid { grid-template-columns:repeat(2,1fr); }
+  .c-card:hover { transform:none; }
+}
+@media (max-width:600px) {
+  .quick-grid { grid-template-columns:1fr 1fr; }
+  .hours-grid { grid-template-columns:1fr; }
+  .cf-card { padding:20px 16px; }
+  section { padding:60px 0; }
+  .c-card { padding:16px; gap:12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<canvas id="bgCanvas"></canvas>
+
+<nav id="navbar">
+  <div class="nav-in">
+    <a href="joyland.html" class="logo">JOYLAND<small>AMUSEMENT PARK</small></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="joyland.html">Home</a></li>
+      <li><a href="joyland-rides.html">Rides</a></li>
+      <li><a href="joyland-tickets.html">Tickets</a></li>
+      <li><a href="joyland-booking.html">Booking</a></li>
+      <li><a href="joyland-schools.html">Schools</a></li>
+      <li><a href="joyland-contact.html" class="active">Contact</a></li>
+      <li><a href="joyland-booking.html" class="nav-cta">Book Now</a></li>
+    </ul>
+    <div class="ham" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-over"></div>
+  <div class="page-hero-float pf1">&#128222;</div>
+  <div class="page-hero-float pf2">&#128140;</div>
+  <div class="page-hero-float pf3">&#128241;</div>
+  <div class="page-hero-float pf4">&#128205;</div>
+  <div class="page-hero-content">
+    <div class="section-tag"><i class="fas fa-envelope"></i> Get In Touch</div>
+    <h1>We'd Love to <span class="g">Hear From You</span></h1>
+    <p>Questions, group bookings, corporate events, or just a chat — our friendly team is here 7 days a week, ready to help make your visit truly unforgettable.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a href="tel:+924235770000" class="btn-p"><i class="fas fa-phone-alt"></i> Call Us Now</a>
+      <a href="#contact" class="btn-s"><i class="fas fa-paper-plane"></i> Send a Message</a>
+    </div>
+  </div>
+</div>
+
+<div class="glow-div"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+
+      <!-- INFO -->
+      <div>
+        <div class="c-cards rev">
+          <div class="c-card">
+            <div class="c-ico"><i class="fas fa-map-marker-alt"></i></div>
+            <div><div class="c-title">Our Location</div><div class="c-val">Joyland Amusement Park,<br>Liberty Market Area, Lahore,<br>Punjab, Pakistan</div></div>
+          </div>
+          <div class="c-card">
+            <div class="c-ico"><i class="fas fa-phone-alt"></i></div>
+            <div><div class="c-title">Call Us</div><div class="c-val">+92 42 3577 0000 (Main)<br>+92 300 JOYLAND (WhatsApp)</div></div>
+          </div>
+          <div class="c-card">
+            <div class="c-ico"><i class="fas fa-envelope"></i></div>
+            <div><div class="c-title">Email Us</div><div class="c-val">info@joyland.pk (General)<br>groups@joyland.pk (School/Groups)<br>vip@joyland.pk (Corporate)</div></div>
+          </div>
+          <div class="c-card">
+            <div class="c-ico"><i class="fas fa-clock"></i></div>
+            <div><div class="c-title">Office Hours</div><div class="c-val">Mon–Fri: 9:00 AM – 6:00 PM<br>Sat–Sun: 10:00 AM – 4:00 PM</div></div>
+          </div>
+        </div>
+
+        <div class="socials rev" style="margin-top:22px">
+          <a href="#" class="soc"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="soc"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="soc"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="soc"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="soc"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="soc"><i class="fab fa-whatsapp"></i></a>
+        </div>
+
+        <div class="map-ph rev" onclick="showToast('Opening Google Maps...')">
+          <i class="fas fa-map-marked-alt"></i>
+          <span style="font-weight:600">Liberty Market, Lahore, Pakistan</span>
+          <span style="font-size:.72rem;color:rgba(255,255,255,.3)">Click to view on Google Maps</span>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="cf-card rev-r">
+        <h3>Send a Message</h3>
+        <p>Fill out the form and we will respond within 24 hours on weekdays.</p>
+        <div class="f-row">
+          <div class="f-group"><label>Your Name</label><input type="text" class="f-control" placeholder="Full Name"></div>
+          <div class="f-group"><label>Phone / WhatsApp</label><input type="tel" class="f-control" placeholder="+92 xxx xxxxxxx"></div>
+        </div>
+        <div class="f-group"><label>Email Address</label><input type="email" class="f-control" placeholder="you@example.com"></div>
+        <div class="f-group">
+          <label>Subject</label>
+          <select class="f-control">
+            <option>General Inquiry</option>
+            <option>Booking Support</option>
+            <option>School / Group Trip</option>
+            <option>Corporate Event</option>
+            <option>Feedback &amp; Suggestions</option>
+            <option>Complaint</option>
+            <option>Media / Partnership</option>
+            <option>Career Opportunity</option>
+          </select>
+        </div>
+        <div class="f-group"><label>Message</label><textarea class="f-control" rows="5" placeholder="Tell us how we can help you..."></textarea></div>
+        <button class="contact-submit" onclick="submitContact()">
+          <i class="fas fa-paper-plane" style="margin-right:10px"></i> Send Message
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- QUICK LINKS -->
+<section id="quick">
+  <div class="wrap">
+    <div class="center-head rev">
+      <div class="section-tag"><i class="fas fa-compass"></i> Quick Access</div>
+      <h2 class="section-title">Find What You <span>Need Fast</span></h2>
+    </div>
+    <div class="quick-grid">
+      <a href="joyland-rides.html" class="quick-card rev">
+        <div class="qc-ico" style="color:var(--primary)">&#127905;</div>
+        <div class="qc-title">Rides</div>
+        <div class="qc-sub">Explore all attractions</div>
+      </a>
+      <a href="joyland-tickets.html" class="quick-card rev" style="transition-delay:.08s">
+        <div class="qc-ico" style="color:var(--secondary)">&#127903;</div>
+        <div class="qc-title">Tickets</div>
+        <div class="qc-sub">View all passes &amp; prices</div>
+      </a>
+      <a href="joyland-booking.html" class="quick-card rev" style="transition-delay:.16s">
+        <div class="qc-ico" style="color:#4ADE80">&#128197;</div>
+        <div class="qc-title">Book Now</div>
+        <div class="qc-sub">Reserve your visit online</div>
+      </a>
+      <a href="joyland-schools.html" class="quick-card rev" style="transition-delay:.24s">
+        <div class="qc-ico" style="color:#60A5FA">&#127979;</div>
+        <div class="qc-title">Schools</div>
+        <div class="qc-sub">Group &amp; school packages</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- HOURS -->
+<section id="hours">
+  <div class="wrap">
+    <div class="hours-center">
+      <div class="rev">
+        <div class="section-tag" style="margin:0 auto 16px"><i class="fas fa-clock"></i> Park Hours</div>
+        <h2 class="section-title">When to <span>Visit Us</span></h2>
+        <p class="section-desc" style="text-align:center;margin:0 auto">We are open year-round. Extended hours during Eid, school holidays, and special events.</p>
+      </div>
+      <div class="hours-grid">
+        <div class="hour-card rev">
+          <div class="hour-day">Monday – Thursday</div>
+          <div class="hour-time">9:00 AM – 10:00 PM</div>
+          <div class="hour-note">Last entry at 9:00 PM</div>
+        </div>
+        <div class="hour-card rev" style="transition-delay:.1s;border-color:rgba(255,107,53,.3)">
+          <div class="hour-day">Friday – Sunday</div>
+          <div class="hour-time">8:00 AM – 11:00 PM</div>
+          <div class="hour-note">Last entry at 10:00 PM</div>
+        </div>
+        <div class="hour-card rev" style="transition-delay:.2s;border-color:rgba(247,201,72,.3)">
+          <div class="hour-day">Public Holidays</div>
+          <div class="hour-time" style="color:var(--secondary)">8:00 AM – 12:00 AM</div>
+          <div class="hour-note">Extended midnight hours</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div class="foot-brand"><div class="foot-logo">JOYLAND</div><p>Pakistan's premier amusement park delivering world-class thrills since 1999.</p><div class="socials"><a href="#" class="soc"><i class="fab fa-facebook-f"></i></a><a href="#" class="soc"><i class="fab fa-instagram"></i></a><a href="#" class="soc"><i class="fab fa-youtube"></i></a><a href="#" class="soc"><i class="fab fa-tiktok"></i></a></div></div>
+      <div><div class="foot-col-title">Navigate</div><ul class="foot-links"><li><a href="joyland.html">Home</a></li><li><a href="joyland-rides.html">Rides</a></li><li><a href="joyland-tickets.html">Tickets</a></li><li><a href="joyland-booking.html">Book Now</a></li></ul></div>
+      <div><div class="foot-col-title">Info</div><ul class="foot-links"><li><a href="joyland-schools.html">School Trips</a></li><li><a href="#">Park Map</a></li><li><a href="#">Safety Rules</a></li><li><a href="#">Accessibility</a></li></ul></div>
+      <div><div class="foot-col-title">Legal</div><ul class="foot-links"><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>&copy; 2026 Joyland Amusement Park. All rights reserved.</span><span>Made with &#10084;&#65039; in Lahore, Pakistan</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+<script src="joyland-main.js"></script>
+<script>
+function submitContact(){ showToast('Message sent! We will respond within 24 hours.'); }
+</script>
+</body>
+</html>

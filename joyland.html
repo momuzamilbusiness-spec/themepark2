@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyland | Pakistan's Premier Amusement Park</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="joyland-styles.css">
+<style>
+/* ── HOME PAGE ── */
+section { position:relative; z-index:1; padding:100px 0; }
+
+/* HERO */
+#hero { height:100vh; min-height:600px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; z-index:1; }
+.hero-bg-grad {
+  position:absolute; inset:0; z-index:1;
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(255,107,53,.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 25%, rgba(155,93,229,.14) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(247,201,72,.1) 0%, transparent 50%),
+    var(--dark);
+}
+#bgCanvas { z-index:2; }
+.hero-content { position:relative; z-index:3; text-align:center; max-width:920px; padding:0 20px; }
+.hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(255,107,53,.15); border:1px solid rgba(255,107,53,.35); border-radius:50px; padding:8px 22px; font-size:.77rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--primary); margin-bottom:28px; animation:fadeDown .8s ease forwards; }
+.hero-title { font-family:'Righteous',cursive; font-size:clamp(3.8rem,9vw,8rem); line-height:.95; margin-bottom:8px; animation:fadeUp .8s ease .2s both; }
+.hero-title .t1 { display:block; color:#fff; font-size:clamp(1.4rem,3vw,2.5rem); font-weight:300; letter-spacing:6px; text-transform:uppercase; opacity:.8; margin-bottom:6px; }
+.hero-title .t2 { display:block; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; filter:drop-shadow(0 0 40px rgba(255,107,53,.5)); }
+.hero-sub { font-size:1.1rem; color:rgba(255,255,255,.72); font-weight:300; margin:0 auto 46px; max-width:520px; line-height:1.75; animation:fadeUp .8s ease .4s both; }
+.hero-actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; animation:fadeUp .8s ease .6s both; }
+
+/* Stats */
+.hero-stats { display:flex; gap:50px; justify-content:center; margin-top:65px; animation:fadeUp .8s ease .8s both; flex-wrap:wrap; }
+.hs { text-align:center; }
+.hs-num { font-family:'Righteous',cursive; font-size:2.4rem; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.hs-lbl { font-size:.73rem; color:var(--muted); text-transform:uppercase; letter-spacing:1.5px; font-weight:500; }
+
+/* Scroll indicator */
+.scroll-hint { position:absolute; bottom:36px; left:50%; transform:translateX(-50%); z-index:3; display:flex; flex-direction:column; align-items:center; gap:8px; color:rgba(255,255,255,.45); font-size:.7rem; letter-spacing:2px; text-transform:uppercase; cursor:pointer; animation:fadeUp .8s ease 1s both; }
+.scroll-hint .arr { width:16px; height:16px; border-right:2px solid rgba(255,255,255,.35); border-bottom:2px solid rgba(255,255,255,.35); transform:rotate(45deg); animation:bounce 1.5s ease infinite; }
+
+/* Floating emojis */
+.fe { position:absolute; z-index:3; animation:floatEl 5s ease-in-out infinite alternate; pointer-events:none; font-size:2.6rem; will-change:transform; }
+.fe1 { top:16%; left:7%;  animation-delay:0s;   color:var(--secondary); }
+.fe2 { top:20%; right:9%; animation-delay:1s;   color:var(--primary);   font-size:2.1rem; }
+.fe3 { bottom:24%; left:10%; animation-delay:.5s; color:#B77EF5; font-size:1.9rem; }
+.fe4 { bottom:30%; right:8%; animation-delay:1.5s; color:var(--secondary); font-size:2rem; }
+.fe5 { top:50%; left:3%; animation-delay:2s; color:var(--primary); font-size:1.7rem; }
+.fe6 { top:40%; right:3%; animation-delay:.8s; color:var(--accent); font-size:2.5rem; }
+
+/* SECTION CARDS */
+#sections { background:var(--dark); }
+.sec-cards-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.sec-card { display:flex; align-items:center; gap:18px; background:var(--dark3); border:1px solid var(--glassB); border-radius:var(--r); padding:28px; text-decoration:none; color:#fff; transition:var(--ease); position:relative; overflow:hidden; }
+.sec-card::before { content:''; position:absolute; inset:0; background:var(--grad); opacity:0; transition:opacity .4s; }
+.sec-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,0,0,.5), 0 0 24px var(--pri-glow); border-color:rgba(255,107,53,.4); }
+.sec-card:hover::before { opacity:.08; }
+.sc-icon { font-size:2.8rem; flex-shrink:0; position:relative; z-index:1; filter:drop-shadow(0 0 10px currentColor); }
+.sc-body { position:relative; z-index:1; }
+.sc-name { font-family:'Righteous',cursive; font-size:1.25rem; margin-bottom:4px; }
+.sc-desc { font-size:.8rem; color:var(--muted); line-height:1.5; }
+.sc-arrow { margin-left:auto; color:var(--muted); transition:var(--ease); position:relative; z-index:1; font-size:1rem; }
+.sec-card:hover .sc-arrow { color:var(--primary); transform:translateX(4px); }
+
+/* ABOUT STRIP */
+#about { background:var(--dark2); }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+.about-visual { position:relative; height:420px; }
+.av-main { position:absolute; top:0; left:0; width:68%; height:320px; background:linear-gradient(135deg,var(--dark3),var(--dark4)); border:1px solid var(--glassB); border-radius:var(--r); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; overflow:hidden; }
+.av-main::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 60% 40%,rgba(255,107,53,.12),transparent 60%); }
+.av-badge { position:absolute; background:var(--dark3); border:1px solid var(--glassB); border-radius:14px; padding:14px 18px; backdrop-filter:blur(10px); }
+.av-badge-1 { bottom:0; left:15px; }
+.av-badge-2 { top:28px; right:0; }
+.avb-num { font-family:'Righteous',cursive; font-size:1.65rem; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.avb-lbl { font-size:.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+.about-info h2 { font-family:'Righteous',cursive; font-size:clamp(2rem,3.5vw,2.9rem); line-height:1.1; margin-bottom:14px; }
+.about-info h2 span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.about-info p { color:var(--muted); line-height:1.75; margin-bottom:18px; }
+.perks { display:flex; flex-direction:column; gap:12px; margin:24px 0 30px; }
+.perk { display:flex; align-items:center; gap:12px; font-size:.88rem; color:rgba(255,255,255,.8); }
+.perk i { color:var(--primary); width:18px; }
+
+/* ── FEATURES STRIP ── */
+#features { background:var(--dark2); }
+.feat-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+.feat-card { background:var(--dark3); border:1px solid var(--glassB); border-radius:var(--r); padding:32px 24px; text-align:center; transition:var(--ease); position:relative; overflow:hidden; }
+.feat-card::before { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:var(--grad); transform:scaleX(0); transition:transform .4s ease; transform-origin:left; }
+.feat-card:hover { transform:translateY(-6px); border-color:rgba(255,107,53,.3); box-shadow:0 20px 48px rgba(0,0,0,.4); }
+.feat-card:hover::before { transform:scaleX(1); }
+.feat-ico { width:66px; height:66px; border-radius:20px; background:rgba(255,107,53,.1); border:1px solid rgba(255,107,53,.2); display:flex; align-items:center; justify-content:center; font-size:1.8rem; margin:0 auto 20px; }
+.feat-title { font-family:'Righteous',cursive; font-size:1.1rem; margin-bottom:10px; }
+.feat-desc { font-size:.82rem; color:var(--muted); line-height:1.65; }
+
+/* ── RIDES PREVIEW ── */
+#rides-preview { background:var(--dark); overflow:hidden; }
+.rp-track { display:flex; gap:22px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding-bottom:14px; scrollbar-width:thin; scrollbar-color:rgba(255,107,53,.3) transparent; }
+.rp-track::-webkit-scrollbar { height:4px; }
+.rp-track::-webkit-scrollbar-track { background:transparent; }
+.rp-track::-webkit-scrollbar-thumb { background:rgba(255,107,53,.3); border-radius:2px; }
+.rp-card { min-width:300px; flex-shrink:0; scroll-snap-align:start; background:var(--dark3); border:1px solid var(--glassB); border-radius:var(--r); overflow:hidden; transition:var(--ease); }
+.rp-card:hover { transform:translateY(-6px); border-color:rgba(255,107,53,.35); box-shadow:0 20px 44px rgba(0,0,0,.5); }
+.rp-thumb { height:180px; display:flex; align-items:center; justify-content:center; font-size:4rem; background:linear-gradient(135deg,var(--dark3),var(--dark4)); position:relative; overflow:hidden; }
+.rp-thumb::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 60%,rgba(255,107,53,.15),transparent 60%); }
+.rp-body { padding:18px 20px; }
+.rp-cat { font-size:.65rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--primary); margin-bottom:6px; }
+.rp-name { font-family:'Righteous',cursive; font-size:1.2rem; margin-bottom:6px; }
+.rp-desc { font-size:.8rem; color:var(--muted); line-height:1.5; margin-bottom:14px; }
+.rp-meta { display:flex; gap:16px; }
+.rp-m { font-size:.73rem; color:var(--muted); display:flex; align-items:center; gap:5px; }
+.rp-m i { color:var(--primary); font-size:.7rem; }
+
+/* ── TESTIMONIALS ── */
+#testimonials { background:var(--dark2); }
+.testi-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+.testi-card { background:var(--dark3); border:1px solid var(--glassB); border-radius:var(--r); padding:30px 28px; position:relative; transition:var(--ease); }
+.testi-card:hover { border-color:rgba(255,107,53,.3); transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,.4); }
+.testi-quote { font-size:3rem; color:var(--primary); line-height:.8; margin-bottom:14px; font-family:serif; opacity:.6; }
+.testi-text { font-size:.9rem; color:rgba(255,255,255,.8); line-height:1.75; margin-bottom:22px; font-style:italic; }
+.testi-author { display:flex; align-items:center; gap:14px; }
+.testi-avatar { width:46px; height:46px; border-radius:50%; background:var(--grad); display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+.testi-name { font-weight:700; font-size:.9rem; }
+.testi-role { font-size:.75rem; color:var(--muted); }
+.testi-stars { display:flex; gap:3px; color:var(--secondary); font-size:.8rem; margin-top:4px; }
+
+/* ── PLAN YOUR VISIT ── */
+#visit { background:var(--dark); }
+.visit-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.visit-card { background:var(--dark3); border:1px solid var(--glassB); border-radius:var(--r); padding:32px 26px; }
+.visit-card-ico { width:52px; height:52px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:20px; }
+.visit-card h3 { font-family:'Righteous',cursive; font-size:1.15rem; margin-bottom:16px; }
+.visit-row { display:flex; justify-content:space-between; font-size:.83rem; padding:8px 0; border-bottom:1px solid var(--glassB); color:var(--muted); }
+.visit-row:last-child { border:none; }
+.visit-row span:last-child { color:#fff; font-weight:500; }
+.visit-row.hi span:last-child { color:var(--secondary); }
+.visit-dir { display:flex; align-items:center; gap:8px; font-size:.83rem; color:var(--muted); margin-top:10px; padding-top:10px; border-top:1px solid var(--glassB); }
+.visit-dir i { color:var(--primary); }
+
+/* ── EVENTS ── */
+#events { background:var(--dark2); }
+.events-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.event-card { background:var(--dark3); border:1px solid var(--glassB); border-radius:var(--r); overflow:hidden; transition:var(--ease); }
+.event-card:hover { transform:translateY(-6px); border-color:rgba(255,107,53,.35); box-shadow:0 20px 44px rgba(0,0,0,.4); }
+.event-banner { height:130px; display:flex; align-items:center; justify-content:center; font-size:3.5rem; position:relative; }
+.event-date { position:absolute; top:14px; right:14px; background:var(--grad); color:#fff; font-family:'Righteous',cursive; font-size:.7rem; padding:5px 12px; border-radius:50px; letter-spacing:1px; }
+.event-body { padding:20px; }
+.event-tag { font-size:.65rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+.event-name { font-family:'Righteous',cursive; font-size:1.1rem; margin-bottom:8px; }
+.event-desc { font-size:.8rem; color:var(--muted); line-height:1.55; margin-bottom:14px; }
+.event-meta { display:flex; gap:14px; font-size:.75rem; color:var(--muted); }
+.event-meta i { color:var(--primary); margin-right:4px; }
+
+/* ── NEWSLETTER ── */
+#newsletter { background:linear-gradient(135deg,rgba(255,107,53,.08),rgba(155,93,229,.07)); border-top:1px solid var(--glassB); border-bottom:1px solid var(--glassB); padding:80px 0; }
+.nl-inner { text-align:center; max-width:560px; margin:0 auto; padding:0 20px; }
+.nl-inner h2 { font-family:'Righteous',cursive; font-size:clamp(1.8rem,3.5vw,2.6rem); margin-bottom:12px; }
+.nl-inner h2 span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.nl-inner p { color:var(--muted); margin-bottom:28px; font-size:.92rem; line-height:1.7; }
+.nl-form { display:flex; gap:10px; max-width:440px; margin:0 auto; }
+.nl-input { flex:1; background:var(--dark4); border:1px solid var(--glassB); border-radius:50px; padding:13px 20px; color:#fff; font-family:'Poppins',sans-serif; font-size:.88rem; outline:none; transition:border-color .3s; }
+.nl-input:focus { border-color:var(--primary); }
+.nl-input::placeholder { color:rgba(255,255,255,.3); }
+.nl-btn { background:var(--grad); color:#fff; border:none; border-radius:50px; padding:13px 24px; font-family:'Poppins',sans-serif; font-weight:700; font-size:.88rem; cursor:pointer; transition:var(--ease); white-space:nowrap; touch-action:manipulation; }
+.nl-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px var(--pri-glow); }
+
+/* Tablet */
+@media (max-width:1000px) { .sec-cards-grid { grid-template-columns:repeat(2,1fr); } .feat-grid { grid-template-columns:repeat(2,1fr); } .testi-grid { grid-template-columns:1fr; } }
+@media (max-width:900px) {
+  .about-grid { grid-template-columns:1fr; }
+  .about-visual { height:260px; margin-bottom:20px; }
+  .av-main { width:75%; height:240px; }
+  .av-badge-2 { top:16px; right:-4px; }
+  .visit-grid { grid-template-columns:1fr; gap:16px; }
+  .events-grid { grid-template-columns:repeat(2,1fr); }
+}
+/* Mobile */
+@media (max-width:600px) {
+  section { padding:60px 0; }
+  .sec-cards-grid { grid-template-columns:1fr; }
+  .feat-grid { grid-template-columns:1fr 1fr; gap:14px; }
+  .feat-card { padding:22px 16px; }
+  .hero-stats { gap:16px; }
+  .hs-num { font-size:1.8rem; }
+  .hero-actions { flex-direction:column; align-items:center; }
+  .hero-actions .btn-p, .hero-actions .btn-s { width:100%; max-width:280px; justify-content:center; }
+  .about-visual { display:none; }
+  .events-grid { grid-template-columns:1fr; }
+  .rp-card { min-width:260px; }
+  .nl-form { flex-direction:column; }
+  .nl-input, .nl-btn { width:100%; }
+}
+
+/* ══════════════════════════════════
+   RIDE LOADING SCREEN
+   ══════════════════════════════════ */
+#pageLoader {
+  position:fixed; inset:0; z-index:999999;
+  background:var(--dark);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  gap:0;
+  transition:transform .9s cubic-bezier(.77,0,.18,1), opacity .9s ease;
+}
+#pageLoader.exit { transform:translateY(-100%); opacity:0; }
+#ldStars { position:absolute; inset:0; pointer-events:none; }
+
+/* glow orbs — hidden on mobile to save GPU */
+.ld-orb { position:absolute; border-radius:50%; filter:blur(80px); pointer-events:none; }
+.ld-orb1 { width:420px; height:420px; background:rgba(255,107,53,.13); top:-80px; left:-80px; }
+.ld-orb2 { width:300px; height:300px; background:rgba(155,93,229,.12); bottom:-60px; right:-60px; }
+.ld-orb3 { width:240px; height:240px; background:rgba(247,201,72,.09); top:40%; left:40%; }
+@media (max-width:600px) { .ld-orb { display:none; } }
+
+/* logo letters */
+.ld-logo {
+  font-family:'Righteous',cursive;
+  font-size:clamp(3rem,8vw,5.5rem);
+  letter-spacing:6px;
+  margin-bottom:6px;
+  display:flex; gap:2px;
+  position:relative; z-index:2;
+}
+.ld-l {
+  display:inline-block;
+  background:var(--grad);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  opacity:0; transform:translateY(24px);
+  animation:ldLetIn .5s ease forwards;
+}
+.ld-l:nth-child(1){animation-delay:.05s}
+.ld-l:nth-child(2){animation-delay:.12s}
+.ld-l:nth-child(3){animation-delay:.19s}
+.ld-l:nth-child(4){animation-delay:.26s}
+.ld-l:nth-child(5){animation-delay:.33s}
+.ld-l:nth-child(6){animation-delay:.40s}
+.ld-l:nth-child(7){animation-delay:.47s}
+@keyframes ldLetIn { to { opacity:1; transform:translateY(0); } }
+
+/* tagline */
+.ld-tag {
+  font-size:.72rem; letter-spacing:4px; text-transform:uppercase;
+  color:rgba(255,255,255,.42); font-weight:500; margin-bottom:44px;
+  opacity:0; animation:ldLetIn .6s ease .55s forwards;
+  position:relative; z-index:2;
+}
+
+/* SVG roller coaster */
+.ld-coaster {
+  position:relative; z-index:2; width:min(580px, 90vw); margin-bottom:32px;
+}
+.ld-coaster svg { width:100%; height:auto; overflow:visible; }
+
+/* track draw animation */
+.track-main {
+  fill:none; stroke:url(#trackGrad); stroke-width:4;
+  stroke-linecap:round; stroke-linejoin:round;
+  stroke-dasharray:1000; stroke-dashoffset:1000;
+  animation:drawTrack 1.8s cubic-bezier(.4,0,.2,1) .7s forwards;
+}
+.track-rail2 {
+  fill:none; stroke:rgba(255,255,255,.12); stroke-width:2;
+  stroke-linecap:round; stroke-linejoin:round;
+  stroke-dasharray:1000; stroke-dashoffset:1000;
+  animation:drawTrack 1.8s cubic-bezier(.4,0,.2,1) .85s forwards;
+}
+@keyframes drawTrack { to { stroke-dashoffset:0; } }
+
+/* support beams */
+.beam { stroke:rgba(255,255,255,.1); stroke-width:1.5; }
+
+/* coaster car */
+#ldCar { opacity:0; }
+#ldCar.visible { opacity:1; }
+
+/* progress bar */
+.ld-progress-wrap {
+  position:relative; z-index:2; width:min(320px, 80vw);
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+}
+.ld-bar-bg {
+  width:100%; height:3px; background:rgba(255,255,255,.08);
+  border-radius:2px; overflow:hidden;
+}
+.ld-bar-fill {
+  height:100%; width:0%;
+  background:var(--grad);
+  border-radius:2px;
+  box-shadow:0 0 8px var(--pri-glow);
+  transition:width .1s linear;
+}
+.ld-pct {
+  font-size:.73rem; color:rgba(255,255,255,.38); letter-spacing:2px;
+  font-weight:600; font-family:'Righteous',cursive;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ LOADING SCREEN ═══ -->
+<div id="pageLoader">
+  <canvas id="ldStars"></canvas>
+  <div class="ld-orb ld-orb1"></div>
+  <div class="ld-orb ld-orb2"></div>
+  <div class="ld-orb ld-orb3"></div>
+
+  <div class="ld-logo">
+    <span class="ld-l">J</span><span class="ld-l">O</span><span class="ld-l">Y</span><span class="ld-l">L</span><span class="ld-l">A</span><span class="ld-l">N</span><span class="ld-l">D</span>
+  </div>
+  <div class="ld-tag">Amusement Park</div>
+
+  <!-- Roller Coaster SVG -->
+  <div class="ld-coaster">
+    <svg viewBox="0 0 580 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="trackGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%"   stop-color="#FF6B35"/>
+          <stop offset="50%"  stop-color="#F7C948"/>
+          <stop offset="100%" stop-color="#9B5DE5"/>
+        </linearGradient>
+        <filter id="carGlow">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- support beams -->
+      <line class="beam" x1="60"  y1="170" x2="60"  y2="195"/>
+      <line class="beam" x1="160" y1="170" x2="160" y2="195"/>
+      <line class="beam" x1="420" y1="170" x2="420" y2="195"/>
+      <line class="beam" x1="520" y1="170" x2="520" y2="195"/>
+      <line class="beam" x1="315" y1="80"  x2="315" y2="195" stroke-dasharray="4 3"/>
+      <!-- ground -->
+      <line x1="10" y1="195" x2="570" y2="195" stroke="rgba(255,255,255,.08)" stroke-width="1.5"/>
+
+      <!-- main track (rides the loop) — offset slightly above -->
+      <path id="ldTrackPath"
+        d="M 10,170 C 50,170 80,170 120,155
+           C 155,140 175,105 190,88
+           A 62,62 0 0 0 314,88
+           C 330,105 350,140 385,155
+           C 420,170 450,170 490,155
+           C 510,145 525,135 545,128
+           L 570,122"
+        class="track-main"/>
+
+      <!-- second rail (offset) -->
+      <path
+        d="M 10,178 C 50,178 80,178 120,163
+           C 155,148 175,113 190,96
+           A 62,62 0 0 0 314,96
+           C 330,113 350,148 385,163
+           C 420,178 450,178 490,163
+           C 510,153 525,143 545,136
+           L 570,130"
+        class="track-rail2"/>
+
+      <!-- cross-ties along track -->
+      <g stroke="rgba(255,255,255,.07)" stroke-width="1.5" id="crossTies">
+        <line x1="40"  y1="168" x2="40"  y2="180"/>
+        <line x1="90"  y1="162" x2="90"  y2="174"/>
+        <line x1="140" y1="148" x2="140" y2="160"/>
+        <line x1="175" y1="128" x2="181" y2="140"/>
+        <line x1="200" y1="100" x2="208" y2="110"/>
+        <line x1="252" y1="78"  x2="252" y2="88" />
+        <line x1="300" y1="79"  x2="300" y2="91" />
+        <line x1="352" y1="96"  x2="358" y2="108"/>
+        <line x1="390" y1="126" x2="396" y2="138"/>
+        <line x1="435" y1="156" x2="435" y2="168"/>
+        <line x1="490" y1="158" x2="490" y2="170"/>
+        <line x1="535" y1="132" x2="535" y2="144"/>
+      </g>
+
+      <!-- coaster car group -->
+      <g id="ldCar" filter="url(#carGlow)">
+        <!-- car body -->
+        <rect id="carRect" x="-20" y="-10" width="40" height="20" rx="6"
+          fill="url(#trackGrad)" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+        <!-- windows -->
+        <rect x="-14" y="-7" width="11" height="10" rx="2" fill="rgba(255,255,255,.35)"/>
+        <rect x="3"   y="-7" width="11" height="10" rx="2" fill="rgba(255,255,255,.35)"/>
+        <!-- wheels -->
+        <circle cx="-13" cy="10" r="4" fill="#1A1A38" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>
+        <circle cx="13"  cy="10" r="4" fill="#1A1A38" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>
+        <!-- speed lines -->
+        <line x1="-22" y1="-4" x2="-32" y2="-4" stroke="rgba(255,107,53,.7)" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="-22" y1="0"  x2="-34" y2="0"  stroke="rgba(247,201,72,.5)" stroke-width="1"   stroke-linecap="round"/>
+        <line x1="-22" y1="4"  x2="-30" y2="4"  stroke="rgba(155,93,229,.5)" stroke-width="1"   stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="ld-progress-wrap">
+    <div class="ld-bar-bg"><div class="ld-bar-fill" id="ldBarFill"></div></div>
+    <div class="ld-pct" id="ldPct">0%</div>
+  </div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<canvas id="bgCanvas"></canvas>
+
+<!-- ═══ NAV ═══ -->
+<nav id="navbar">
+  <div class="nav-in">
+    <a href="joyland.html" class="logo">JOYLAND<small>AMUSEMENT PARK</small></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="joyland.html" class="active">Home</a></li>
+      <li><a href="joyland-rides.html">Rides</a></li>
+      <li><a href="joyland-tickets.html">Tickets</a></li>
+      <li><a href="joyland-booking.html">Booking</a></li>
+      <li><a href="joyland-schools.html">Schools</a></li>
+      <li><a href="joyland-contact.html">Contact</a></li>
+      <li><a href="joyland-booking.html" class="nav-cta">Book Now</a></li>
+    </ul>
+    <div class="ham" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg-grad"></div>
+
+  <!-- Floating elements -->
+  <div class="fe fe1">&#127914;</div>
+  <div class="fe fe2">&#11088;</div>
+  <div class="fe fe3">&#127881;</div>
+  <div class="fe fe4">&#127880;</div>
+  <div class="fe fe5">&#127937;</div>
+  <div class="fe fe6">&#127941;</div>
+
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-star"></i> Pakistan's #1 Amusement Park</div>
+    <h1 class="hero-title">
+      <span class="t1">Welcome To</span>
+      <span class="t2">JOYLAND</span>
+    </h1>
+    <p class="hero-sub">Where dreams come alive and memories last forever.<br>Experience the ultimate thrill, laughter, and magic.</p>
+    <div class="hero-actions">
+      <a href="joyland-booking.html" class="btn-p"><i class="fas fa-ticket-alt"></i> Book Tickets Now</a>
+      <a href="joyland-rides.html"   class="btn-s"><i class="fas fa-play-circle"></i> Explore Rides</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-num"><span class="count" data-target="50">0</span>+</div><div class="hs-lbl">Thrilling Rides</div></div>
+      <div class="hs"><div class="hs-num"><span class="count" data-target="2">0</span>M+</div><div class="hs-lbl">Happy Visitors</div></div>
+      <div class="hs"><div class="hs-num"><span class="count" data-target="25">0</span>+</div><div class="hs-lbl">Years of Joy</div></div>
+      <div class="hs"><div class="hs-num"><span class="count" data-target="100">0</span>%</div><div class="hs-lbl">Safe &amp; Certified</div></div>
+    </div>
+  </div>
+
+  <div class="scroll-hint" onclick="document.getElementById('sections').scrollIntoView({behavior:'smooth'})">
+    <span>Discover More</span><div class="arr"></div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- ═══ SECTION NAV CARDS ═══ -->
+<section id="sections">
+  <div class="wrap">
+    <div class="center-head rev">
+      <div class="section-tag"><i class="fas fa-compass"></i> Explore The Park</div>
+      <h2 class="section-title">Your Adventure <span>Starts Here</span></h2>
+      <p class="section-desc">Discover every corner of Joyland — from heart-stopping rides to unforgettable experiences for the whole family.</p>
+    </div>
+    <div class="sec-cards-grid">
+      <a href="joyland-rides.html" class="sec-card rev" style="transition-delay:.05s">
+        <div class="sc-icon" style="color:var(--primary)">&#127905;</div>
+        <div class="sc-body"><div class="sc-name">Rides &amp; Attractions</div><div class="sc-desc">6+ exhilarating rides from heart-stopping thrills to family favourites</div></div>
+        <i class="fas fa-chevron-right sc-arrow"></i>
+      </a>
+      <a href="joyland-tickets.html" class="sec-card rev" style="transition-delay:.1s">
+        <div class="sc-icon" style="color:var(--secondary)">&#127903;</div>
+        <div class="sc-body"><div class="sc-name">Ticket Passes</div><div class="sc-desc">Child, Adult, Family &amp; VIP passes starting from PKR 800</div></div>
+        <i class="fas fa-chevron-right sc-arrow"></i>
+      </a>
+      <a href="joyland-booking.html" class="sec-card rev" style="transition-delay:.15s">
+        <div class="sc-icon" style="color:#4ADE80">&#128197;</div>
+        <div class="sc-body"><div class="sc-name">Book Your Visit</div><div class="sc-desc">Reserve tickets in 3 simple steps with instant QR confirmation</div></div>
+        <i class="fas fa-chevron-right sc-arrow"></i>
+      </a>
+      <a href="joyland-schools.html" class="sec-card rev" style="transition-delay:.2s">
+        <div class="sc-icon" style="color:#60A5FA">&#127979;</div>
+        <div class="sc-body"><div class="sc-name">School Programs</div><div class="sc-desc">Exclusive group packages for schools across Pakistan</div></div>
+        <i class="fas fa-chevron-right sc-arrow"></i>
+      </a>
+      <a href="joyland-contact.html" class="sec-card rev" style="transition-delay:.25s">
+        <div class="sc-icon" style="color:#F472B6">&#128222;</div>
+        <div class="sc-body"><div class="sc-name">Contact &amp; Info</div><div class="sc-desc">Reach our team for inquiries, support &amp; corporate events</div></div>
+        <i class="fas fa-chevron-right sc-arrow"></i>
+      </a>
+      <a href="joyland-booking.html" class="sec-card rev" style="transition-delay:.3s; background:linear-gradient(135deg,rgba(255,107,53,.12),rgba(247,201,72,.08)); border-color:rgba(255,107,53,.3)">
+        <div class="sc-icon" style="color:var(--accent)">&#128081;</div>
+        <div class="sc-body"><div class="sc-name">VIP Experience</div><div class="sc-desc">Skip-the-line, exclusive lounge &amp; all-inclusive luxury pass</div></div>
+        <i class="fas fa-chevron-right sc-arrow"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-visual rev-l">
+        <div class="av-main with-img" style="background-image:url('images/park_experience.png')"></div>
+        <div class="av-badge av-badge-1"><div class="avb-num">50+</div><div class="avb-lbl">Attractions</div></div>
+        <div class="av-badge av-badge-2"><div class="avb-num">2M+</div><div class="avb-lbl">Visitors / Year</div></div>
+      </div>
+      <div class="about-info rev-r">
+        <div class="section-tag"><i class="fas fa-info-circle"></i> About Joyland</div>
+        <h2>Pakistan's Most <span>Iconic Theme Park</span></h2>
+        <p>Since 1999, Joyland has been the beating heart of family fun in Lahore. Spanning over 20 acres, our park combines world-class rides, immersive entertainment, and unforgettable dining to create memories that last a lifetime.</p>
+        <p>From adrenaline-pumping roller coasters to enchanting kids' zones, every corner of Joyland has been designed to deliver joy, laughter, and wonder.</p>
+        <div class="perks">
+          <div class="perk"><i class="fas fa-shield-alt"></i> ISO-certified ride safety standards</div>
+          <div class="perk"><i class="fas fa-map-marker-alt"></i> Located at Liberty Market, Lahore</div>
+          <div class="perk"><i class="fas fa-clock"></i> Open daily 9:00 AM – 10:00 PM</div>
+          <div class="perk"><i class="fas fa-parking"></i> Free parking for all visitors</div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="joyland-rides.html"   class="btn-p" style="padding:13px 28px;font-size:.9rem"><i class="fas fa-rocket"></i> Explore Rides</a>
+          <a href="joyland-contact.html" class="btn-s" style="padding:13px 28px;font-size:.9rem"><i class="fas fa-phone"></i> Get In Touch</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- ═══ WHY JOYLAND ═══ -->
+<section id="features">
+  <div class="wrap">
+    <div class="center-head rev">
+      <div class="section-tag"><i class="fas fa-trophy"></i> Why Choose Us</div>
+      <h2 class="section-title">Built For <span>Pure Joy</span></h2>
+      <p class="section-desc">Every detail at Joyland is crafted to give you the safest, most thrilling, and most magical experience possible.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card rev" style="transition-delay:.05s">
+        <div class="feat-ico" style="background:rgba(255,107,53,.1);border-color:rgba(255,107,53,.2)"><i class="fas fa-shield-alt" style="color:var(--primary)"></i></div>
+        <div class="feat-title">100% Certified Safe</div>
+        <div class="feat-desc">ISO-certified ride safety inspections every 30 days. All operators trained to international standards.</div>
+      </div>
+      <div class="feat-card rev" style="transition-delay:.1s">
+        <div class="feat-ico" style="background:rgba(247,201,72,.1);border-color:rgba(247,201,72,.2)"><i class="fas fa-bolt" style="color:var(--secondary)"></i></div>
+        <div class="feat-title">50+ Thrilling Rides</div>
+        <div class="feat-desc">From white-knuckle coasters to enchanting kids' zones — the biggest variety in Pakistan.</div>
+      </div>
+      <div class="feat-card rev" style="transition-delay:.15s">
+        <div class="feat-ico" style="background:rgba(155,93,229,.1);border-color:rgba(155,93,229,.2)"><i class="fas fa-utensils" style="color:var(--accent)"></i></div>
+        <div class="feat-title">World-Class Dining</div>
+        <div class="feat-desc">12+ food outlets serving Pakistani, Continental, and fast food — something for every craving.</div>
+      </div>
+      <div class="feat-card rev" style="transition-delay:.2s">
+        <div class="feat-ico" style="background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.2)"><i class="fas fa-ticket-alt" style="color:#4ADE80"></i></div>
+        <div class="feat-title">Easy Online Booking</div>
+        <div class="feat-desc">Book in 3 steps, get instant QR e-tickets on your phone. No queue, no hassle, no stress.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- ═══ RIDES PREVIEW ═══ -->
+<section id="rides-preview">
+  <div class="wrap">
+    <div class="center-head rev">
+      <div class="section-tag"><i class="fas fa-rocket"></i> Featured Rides</div>
+      <h2 class="section-title">Pick Your <span>Next Adventure</span></h2>
+      <p class="section-desc">Scroll through our most popular rides — heart-stopping thrills and family favourites all in one place.</p>
+    </div>
+  </div>
+  <div style="padding:0 40px 10px;max-width:1340px;margin:0 auto">
+    <div class="rp-track rev">
+      <div class="rp-card">
+        <div class="rp-thumb" style="background:linear-gradient(135deg,#1a0a2e,#16213e)"><span>&#127905;</span></div>
+        <div class="rp-body">
+          <div class="rp-cat">&#128293; Thrill Ride</div>
+          <div class="rp-name">Thunder Dragon</div>
+          <div class="rp-desc">Gravity-defying loops at 120 km/h on Pakistan's signature steel coaster.</div>
+          <div class="rp-meta">
+            <span class="rp-m"><i class="fas fa-tachometer-alt"></i> 120 km/h</span>
+            <span class="rp-m"><i class="fas fa-ruler-vertical"></i> 120cm+</span>
+            <span class="rp-m"><i class="fas fa-clock"></i> 3 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="rp-card">
+        <div class="rp-thumb" style="background:linear-gradient(135deg,#0a1628,#1a2a4a)"><span>&#128692;</span></div>
+        <div class="rp-body">
+          <div class="rp-cat">&#128293; Thrill Ride</div>
+          <div class="rp-name">Splash Valley</div>
+          <div class="rp-desc">Massive drops and guaranteed soaking on Pakistan's wildest water ride.</div>
+          <div class="rp-meta">
+            <span class="rp-m"><i class="fas fa-tachometer-alt"></i> 80 km/h</span>
+            <span class="rp-m"><i class="fas fa-ruler-vertical"></i> 110cm+</span>
+            <span class="rp-m"><i class="fas fa-clock"></i> 4 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="rp-card">
+        <div class="rp-thumb" style="background:linear-gradient(135deg,#1a1506,#2a2010)"><span>&#127901;</span></div>
+        <div class="rp-body">
+          <div class="rp-cat">&#128106; Family Ride</div>
+          <div class="rp-name">Sky Wheel</div>
+          <div class="rp-desc">Soar 60 metres above the park with breathtaking panoramic city views.</div>
+          <div class="rp-meta">
+            <span class="rp-m"><i class="fas fa-arrows-alt-v"></i> 60m</span>
+            <span class="rp-m"><i class="fas fa-users"></i> All Ages</span>
+            <span class="rp-m"><i class="fas fa-clock"></i> 8 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="rp-card">
+        <div class="rp-thumb" style="background:linear-gradient(135deg,#1a0a0a,#2a1010)"><span>&#128664;</span></div>
+        <div class="rp-body">
+          <div class="rp-cat">&#128106; Family Ride</div>
+          <div class="rp-name">Bumper Blitz</div>
+          <div class="rp-desc">Crash, spin and laugh in our electrifying bumper car arena.</div>
+          <div class="rp-meta">
+            <span class="rp-m"><i class="fas fa-bolt"></i> Electric</span>
+            <span class="rp-m"><i class="fas fa-ruler-vertical"></i> 90cm+</span>
+            <span class="rp-m"><i class="fas fa-clock"></i> 5 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="rp-card">
+        <div class="rp-thumb" style="background:linear-gradient(135deg,#0a1a10,#102a18)"><span>&#127904;</span></div>
+        <div class="rp-body">
+          <div class="rp-cat">&#128106; Family Ride</div>
+          <div class="rp-name">Carousel Dreams</div>
+          <div class="rp-desc">40 hand-carved horses and enchanting music — a timeless storybook journey.</div>
+          <div class="rp-meta">
+            <span class="rp-m"><i class="fas fa-star"></i> Classic</span>
+            <span class="rp-m"><i class="fas fa-users"></i> All Ages</span>
+            <span class="rp-m"><i class="fas fa-clock"></i> 5 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="rp-card">
+        <div class="rp-thumb" style="background:linear-gradient(135deg,#0a1020,#0a1828)"><span>&#128646;</span></div>
+        <div class="rp-body">
+          <div class="rp-cat">&#128102; Kids Ride</div>
+          <div class="rp-name">Rainbow Express</div>
+          <div class="rp-desc">An enchanting mini-train journey through Joyland's magical landscape.</div>
+          <div class="rp-meta">
+            <span class="rp-m"><i class="fas fa-train"></i> Mini Train</span>
+            <span class="rp-m"><i class="fas fa-child"></i> Any Height</span>
+            <span class="rp-m"><i class="fas fa-clock"></i> 10 min</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:36px">
+    <a href="joyland-rides.html" class="btn-p"><i class="fas fa-th"></i> View All 50+ Rides</a>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="center-head rev">
+      <div class="section-tag"><i class="fas fa-heart"></i> Happy Visitors</div>
+      <h2 class="section-title">2 Million <span>Smiles & Counting</span></h2>
+      <p class="section-desc">Don't take our word for it — hear from the families and thrill-seekers who made memories at Joyland.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card rev" style="transition-delay:.05s">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Thunder Dragon literally took my breath away! Best roller coaster experience I've had anywhere in Pakistan. My kids are already asking to come back next weekend.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">&#128104;</div>
+          <div>
+            <div class="testi-name">Ahmed Raza</div>
+            <div class="testi-role">Lahore, Pakistan</div>
+            <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card rev" style="transition-delay:.1s">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">We brought our school of 120 students and the experience was flawless. The staff was incredibly professional, rides are safe, and kids had the time of their lives!</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#60A5FA,#4ADE80)">&#128105;</div>
+          <div>
+            <div class="testi-name">Ms. Sana Khan</div>
+            <div class="testi-role">School Principal, Karachi</div>
+            <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card rev" style="transition-delay:.15s">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">The VIP pass was worth every rupee. Skip-the-line, free meals, and the exclusive lounge made our anniversary celebration absolutely perfect. Highly recommended!</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#F472B6,#9B5DE5)">&#128106;</div>
+          <div>
+            <div class="testi-name">Usman & Fatima</div>
+            <div class="testi-role">Islamabad, Pakistan</div>
+            <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card rev" style="transition-delay:.2s">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Splash Valley is insane — completely soaked after the first drop! Carousel Dreams was perfect for my 4-year-old. Joyland genuinely has something magical for every age.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#FF6B35,#F7C948)">&#128104;</div>
+          <div>
+            <div class="testi-name">Bilal Mahmood</div>
+            <div class="testi-role">Faisalabad, Pakistan</div>
+            <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- ═══ PLAN YOUR VISIT ═══ -->
+<section id="visit">
+  <div class="wrap">
+    <div class="center-head rev">
+      <div class="section-tag"><i class="fas fa-map-marker-alt"></i> Plan Your Visit</div>
+      <h2 class="section-title">Everything You <span>Need to Know</span></h2>
+      <p class="section-desc">Getting here, opening hours, and what's waiting for you inside the park.</p>
+    </div>
+    <div class="visit-grid">
+      <div class="visit-card rev" style="transition-delay:.05s">
+        <div class="visit-card-ico" style="background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.2)"><i class="fas fa-clock" style="color:var(--primary)"></i></div>
+        <h3>Opening Hours</h3>
+        <div class="visit-row"><span>Monday – Thursday</span><span>10:00 AM – 9:00 PM</span></div>
+        <div class="visit-row hi"><span>Friday – Saturday</span><span>10:00 AM – 11:00 PM</span></div>
+        <div class="visit-row hi"><span>Sunday</span><span>10:00 AM – 10:00 PM</span></div>
+        <div class="visit-row"><span>Public Holidays</span><span>10:00 AM – 11:00 PM</span></div>
+      </div>
+      <div class="visit-card rev" style="transition-delay:.1s">
+        <div class="visit-card-ico" style="background:rgba(155,93,229,.1);border:1px solid rgba(155,93,229,.2)"><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i></div>
+        <h3>Getting Here</h3>
+        <div class="visit-row"><span>Address</span><span>Liberty Market, Lahore</span></div>
+        <div class="visit-row"><span>Parking</span><span>Free – 500+ spaces</span></div>
+        <div class="visit-row"><span>By Metro</span><span>MM Alam Station</span></div>
+        <div class="visit-row"><span>By Rickshaw</span><span>10 min from Mall Rd</span></div>
+        <div class="visit-dir"><i class="fas fa-directions"></i> Google Maps directions</div>
+      </div>
+      <div class="visit-card rev" style="transition-delay:.15s">
+        <div class="visit-card-ico" style="background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.2)"><i class="fas fa-utensils" style="color:#4ADE80"></i></div>
+        <h3>Food &amp; Dining</h3>
+        <div class="visit-row"><span>Fast Food Corner</span><span>Open all day</span></div>
+        <div class="visit-row"><span>Family Restaurant</span><span>Noon – Close</span></div>
+        <div class="visit-row"><span>Snack Stalls</span><span>Throughout park</span></div>
+        <div class="visit-row hi"><span>VIP Lounge Dining</span><span>VIP Pass only</span></div>
+        <div class="visit-dir"><i class="fas fa-info-circle"></i> Halal certified, all outlets</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- ═══ UPCOMING EVENTS ═══ -->
+<section id="events">
+  <div class="wrap">
+    <div class="center-head rev">
+      <div class="section-tag"><i class="fas fa-calendar-star"></i> Upcoming Events</div>
+      <h2 class="section-title">Special <span>Experiences</span></h2>
+      <p class="section-desc">Beyond the rides — exclusive events, festivals, and nights that you won't want to miss.</p>
+    </div>
+    <div class="events-grid">
+      <div class="event-card rev" style="transition-delay:.05s">
+        <div class="event-banner" style="background:linear-gradient(135deg,#1a0a2e,#0a0a2e)"><span>&#127878;</span><span class="event-date">Jun 14 – Jul 20</span></div>
+        <div class="event-body">
+          <div class="event-tag">&#9889; Summer Special</div>
+          <div class="event-name">Summer Splash Fiesta</div>
+          <div class="event-desc">Extended water ride hours, foam parties every Friday, and special summer pricing for all passes.</div>
+          <div class="event-meta"><span><i class="fas fa-clock"></i> 4 PM – 11 PM</span><span><i class="fas fa-ticket-alt"></i> Regular Ticket</span></div>
+        </div>
+      </div>
+      <div class="event-card rev" style="transition-delay:.1s">
+        <div class="event-banner" style="background:linear-gradient(135deg,#1a0510,#2a0a20)"><span>&#127771;</span><span class="event-date">Oct 25 – Nov 2</span></div>
+        <div class="event-body">
+          <div class="event-tag">&#128293; Seasonal Event</div>
+          <div class="event-name">Halloween Haunted Nights</div>
+          <div class="event-desc">Transform the park after dark — haunted maze, spooky decorations, and special night rides under neon lights.</div>
+          <div class="event-meta"><span><i class="fas fa-clock"></i> 6 PM – Midnight</span><span><i class="fas fa-ticket-alt"></i> Special Pass</span></div>
+        </div>
+      </div>
+      <div class="event-card rev" style="transition-delay:.15s">
+        <div class="event-banner" style="background:linear-gradient(135deg,#0f1a0a,#1a2a10)"><span>&#127753;</span><span class="event-date">Dec 20 – Jan 5</span></div>
+        <div class="event-body">
+          <div class="event-tag">&#127876; Holiday Festival</div>
+          <div class="event-name">Winter Wonderland</div>
+          <div class="event-desc">Magical light installations, live performances, hot food stalls, and a giant Christmas tree in the heart of Joyland.</div>
+          <div class="event-meta"><span><i class="fas fa-clock"></i> 5 PM – 11 PM</span><span><i class="fas fa-ticket-alt"></i> Regular Ticket</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- ═══ NEWSLETTER ═══ -->
+<section id="newsletter">
+  <div class="nl-inner rev">
+    <div class="section-tag" style="margin:0 auto 18px"><i class="fas fa-bell"></i> Stay Updated</div>
+    <h2>Never Miss a <span>Thrill</span></h2>
+    <p>Subscribe for exclusive offers, event announcements, and early bird ticket discounts delivered straight to your inbox.</p>
+    <form class="nl-form" onsubmit="nlSubmit(event)">
+      <input class="nl-input" type="email" placeholder="Enter your email address" required>
+      <button class="nl-btn" type="submit"><i class="fas fa-paper-plane"></i> Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="foot-logo">JOYLAND</div>
+        <p>Pakistan's premier amusement park delivering world-class thrills and magical memories since 1999. Where every moment becomes a story worth telling.</p>
+        <div class="socials">
+          <a href="#" class="soc"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="soc"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="soc"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="soc"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div><div class="foot-col-title">Explore</div><ul class="foot-links"><li><a href="joyland-rides.html">All Rides</a></li><li><a href="joyland-rides.html">Thrill Rides</a></li><li><a href="joyland-rides.html">Family Rides</a></li><li><a href="joyland-rides.html">Kids Zone</a></li></ul></div>
+      <div><div class="foot-col-title">Visit</div><ul class="foot-links"><li><a href="joyland-tickets.html">Ticket Prices</a></li><li><a href="joyland-booking.html">Book Now</a></li><li><a href="joyland-schools.html">School Trips</a></li><li><a href="#">Park Map</a></li></ul></div>
+      <div><div class="foot-col-title">Company</div><ul class="foot-links"><li><a href="#">About Us</a></li><li><a href="joyland-contact.html">Contact</a></li><li><a href="#">Careers</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 Joyland Amusement Park. All rights reserved.</span>
+      <span>Made with &#10084;&#65039; in Lahore, Pakistan</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<script src="joyland-main.js"></script>
+<script>
+function nlSubmit(e) {
+  e.preventDefault();
+  showToast('You\'re subscribed! Look out for exclusive Joyland offers.', 'ok');
+  e.target.reset();
+}
+/* ── LOADER ── */
+(function(){
+  const loader    = document.getElementById('pageLoader');
+  const barFill   = document.getElementById('ldBarFill');
+  const pctEl     = document.getElementById('ldPct');
+  const car       = document.getElementById('ldCar');
+  const trackPath = document.getElementById('ldTrackPath');
+  const rail2     = document.querySelector('.track-rail2');
+  const starCvs   = document.getElementById('ldStars');
+  const isMob     = innerWidth < 600;
+
+  /* Fix stroke-dasharray to actual path length so draw animation starts correctly */
+  if (trackPath && trackPath.getTotalLength) {
+    const tlen = trackPath.getTotalLength();
+    trackPath.style.strokeDasharray  = tlen;
+    trackPath.style.strokeDashoffset = tlen;
+    if (rail2) { rail2.style.strokeDasharray = tlen; rail2.style.strokeDashoffset = tlen; }
+  }
+
+  /* Star particles — fewer on mobile */
+  (function initStars(){
+    const ctx   = starCvs.getContext('2d');
+    const count = isMob ? 50 : 100;
+    function resize(){ starCvs.width=innerWidth; starCvs.height=innerHeight; }
+    resize();
+    const stars = Array.from({length:count}, ()=>({
+      x: Math.random()*innerWidth, y: Math.random()*innerHeight,
+      r: Math.random()*1.4+.3, a: Math.random(),
+      da: (Math.random()*.007+.003)*(Math.random()<.5?1:-1)
+    }));
+    let ldRaf;
+    function draw(){
+      ctx.clearRect(0,0,starCvs.width,starCvs.height);
+      stars.forEach(s=>{
+        s.a = Math.max(0, Math.min(1, s.a+s.da));
+        if(s.a<=0||s.a>=1) s.da*=-1;
+        ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+        ctx.fillStyle=`rgba(255,255,255,${s.a*.65})`; ctx.fill();
+      });
+      if(loader.parentNode) ldRaf = requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
+  /* Progress counter */
+  let pct = 0;
+  const pctInterval = setInterval(()=>{
+    pct = Math.min(100, pct + (pct < 70 ? 2 : pct < 90 ? 1 : 0.5));
+    barFill.style.width = pct + '%';
+    pctEl.textContent   = Math.floor(pct) + '%';
+    if(pct >= 100) clearInterval(pctInterval);
+  }, 36);
+
+  /* Car ride along track */
+  function rideCar(){
+    if(!trackPath || !trackPath.getTotalLength) return;
+    const len = trackPath.getTotalLength();
+    car.classList.add('visible');
+    const dur   = isMob ? 1500 : 1800;
+    const start = performance.now();
+    function step(now){
+      const t    = Math.min((now - start) / dur, 1);
+      const ease = t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2;
+      const dist = ease * len;
+      const pt   = trackPath.getPointAtLength(dist);
+      const ptA  = trackPath.getPointAtLength(Math.max(0, dist - 4));
+      const ptB  = trackPath.getPointAtLength(Math.min(len, dist + 4));
+      const angle= Math.atan2(ptB.y - ptA.y, ptB.x - ptA.x) * 180 / Math.PI;
+      car.setAttribute('transform', `translate(${pt.x},${pt.y}) rotate(${angle})`);
+      if(t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* Timing: letters 0-0.6s → track draws 0.7-2.5s → car 2.5s → exit 4.0s */
+  setTimeout(rideCar, 2500);
+  setTimeout(()=>{
+    loader.classList.add('exit');
+    setTimeout(()=>{ loader.remove(); }, 950);
+  }, 4200);
+
+})();
+</script>
+</body>
+</html>
