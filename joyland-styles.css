@@ -107,7 +107,7 @@ nav.scrolled { padding:11px 0; background:rgba(4,4,15,.92); backdrop-filter:blur
 .toast.err i { color:#EF4444; }
 
 /* ── FOOTER ── */
-footer { background:var(--dark); border-top:1px solid var(--glassB); padding:55px 0 24px; position:relative; z-index:1; }
+footer { background:var(--dark); border-top:1px solid var(--glassB); padding:55px 0 24px; position:relative; z-index:10; }
 .foot-inner { max-width:1340px; margin:0 auto; padding:0 40px; }
 .foot-grid { display:grid; grid-template-columns:1.5fr repeat(3,1fr); gap:46px; margin-bottom:44px; }
 .foot-logo { font-family:'Righteous',cursive; font-size:1.85rem; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; letter-spacing:2px; }

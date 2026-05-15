@@ -11,7 +11,7 @@
 section { position:relative; z-index:1; padding:100px 0; }
 
 /* HERO */
-#hero { height:100vh; min-height:600px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; z-index:1; }
+#hero { min-height:100vh; min-height:100svh; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; z-index:1; }
 .hero-bg-grad {
   position:absolute; inset:0; z-index:1;
   background:
@@ -20,17 +20,18 @@ section { position:relative; z-index:1; padding:100px 0; }
     radial-gradient(ellipse at 50% 100%, rgba(247,201,72,.1) 0%, transparent 50%),
     var(--dark);
 }
-#bgCanvas { z-index:2; }
-.hero-content { position:relative; z-index:3; text-align:center; max-width:920px; padding:0 20px; }
+/* bgCanvas keeps z-index:0 from shared CSS — do NOT override here.
+   Fixed canvas with z-index>1 would paint over footer (z-index:1). */
+.hero-content { position:relative; z-index:2; text-align:center; max-width:920px; padding:80px 20px 20px; }
 .hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(255,107,53,.15); border:1px solid rgba(255,107,53,.35); border-radius:50px; padding:8px 22px; font-size:.77rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--primary); margin-bottom:28px; animation:fadeDown .8s ease forwards; }
-.hero-title { font-family:'Righteous',cursive; font-size:clamp(3.8rem,9vw,8rem); line-height:.95; margin-bottom:8px; animation:fadeUp .8s ease .2s both; }
-.hero-title .t1 { display:block; color:#fff; font-size:clamp(1.4rem,3vw,2.5rem); font-weight:300; letter-spacing:6px; text-transform:uppercase; opacity:.8; margin-bottom:6px; }
+.hero-title { font-family:'Righteous',cursive; font-size:clamp(3.4rem,9vw,8rem); line-height:.95; margin-bottom:8px; animation:fadeUp .8s ease .2s both; }
+.hero-title .t1 { display:block; color:#fff; font-size:clamp(1.2rem,3vw,2.5rem); font-weight:300; letter-spacing:6px; text-transform:uppercase; opacity:.8; margin-bottom:6px; }
 .hero-title .t2 { display:block; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; filter:drop-shadow(0 0 40px rgba(255,107,53,.5)); }
-.hero-sub { font-size:1.1rem; color:rgba(255,255,255,.72); font-weight:300; margin:0 auto 46px; max-width:520px; line-height:1.75; animation:fadeUp .8s ease .4s both; }
+.hero-sub { font-size:1.05rem; color:rgba(255,255,255,.72); font-weight:300; margin:0 auto 36px; max-width:520px; line-height:1.7; animation:fadeUp .8s ease .4s both; }
 .hero-actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; animation:fadeUp .8s ease .6s both; }
 
 /* Stats */
-.hero-stats { display:flex; gap:50px; justify-content:center; margin-top:65px; animation:fadeUp .8s ease .8s both; flex-wrap:wrap; }
+.hero-stats { display:flex; gap:40px; justify-content:center; margin-top:48px; animation:fadeUp .8s ease .8s both; flex-wrap:wrap; }
 .hs { text-align:center; }
 .hs-num { font-family:'Righteous',cursive; font-size:2.4rem; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
 .hs-lbl { font-size:.73rem; color:var(--muted); text-transform:uppercase; letter-spacing:1.5px; font-weight:500; }
@@ -178,15 +179,25 @@ section { position:relative; z-index:1; padding:100px 0; }
   .sec-cards-grid { grid-template-columns:1fr; }
   .feat-grid { grid-template-columns:1fr 1fr; gap:14px; }
   .feat-card { padding:22px 16px; }
-  .hero-stats { gap:16px; }
-  .hs-num { font-size:1.8rem; }
+  .hero-stats { gap:16px; margin-top:32px; }
+  .hs-num { font-size:1.7rem; }
+  .hs-lbl { font-size:.65rem; }
+  .hero-sub { font-size:.95rem; margin-bottom:28px; }
+  .hero-badge { margin-bottom:18px; font-size:.7rem; }
   .hero-actions { flex-direction:column; align-items:center; }
-  .hero-actions .btn-p, .hero-actions .btn-s { width:100%; max-width:280px; justify-content:center; }
+  .hero-actions .btn-p, .hero-actions .btn-s { width:100%; max-width:260px; justify-content:center; }
+  .hero-content { padding:70px 16px 16px; }
   .about-visual { display:none; }
   .events-grid { grid-template-columns:1fr; }
   .rp-card { min-width:260px; }
   .nl-form { flex-direction:column; }
   .nl-input, .nl-btn { width:100%; }
+}
+/* Very small phones ≤ 400px */
+@media (max-width:400px) {
+  .hero-title { font-size:clamp(2.8rem,9vw,8rem); }
+  .hero-stats { gap:12px; }
+  .hs { min-width:70px; }
 }
 
 /* ══════════════════════════════════
